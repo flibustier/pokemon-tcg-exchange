@@ -17,7 +17,9 @@ echo "Syncing images from $SOURCE_DIR to $DESTINATION..."
 # -a: archive mode (preserves permissions, symlinks, etc.)
 # -v: verbose
 # -z: compress during transfer
+# --copy-links: cards-by-set, packs and sets are links to pokemon-tcg-database, send what they
+#   point to. Sent as links, they cannot replace the directories of the server: rsync fails.
 # --progress: show progress
-rsync -avz --progress "$SOURCE_DIR" "$DESTINATION"
+rsync -avz --copy-links --exclude=.DS_Store --progress "$SOURCE_DIR" "$DESTINATION"
 
 echo "Upload complete!"
