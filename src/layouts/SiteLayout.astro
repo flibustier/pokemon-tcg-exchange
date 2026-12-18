@@ -29,7 +29,7 @@ const alternates = translated ? alternatesOf(path) : []
     <a
       class="language-hint"
       data-locale={alternate.locale}
-      lang={alternate.locale}
+      lang={alternate.tag}
       href={alternate.href}
     >
       {alternate.hint} →
@@ -43,8 +43,8 @@ const alternates = translated ? alternatesOf(path) : []
     <!-- The other languages, as links: the switcher is for the visitors, these for everyone -->
     {alternates.map((alternate) => (
       <a
-        lang={alternate.locale}
-        hreflang={alternate.locale}
+        lang={alternate.tag}
+        hreflang={alternate.tag}
         href={alternate.href}
         aria-current={alternate.locale === locale ? 'page' : undefined}
       >

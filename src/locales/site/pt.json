@@ -1,0 +1,200 @@
+{
+  "hint": "Esta página em português",
+  "home": {
+    "title": "Pokémon TCG Pocket Exchange Center: troque cartas online",
+    "description": "Troque suas cartas do Pokémon TCG Pocket online, de graça. Diga quais cartas você procura e quais pode dar: o site encontra jogadores do mundo todo para trocar com você.",
+    "heading": "Troque suas cartas do Pokémon TCG Pocket online",
+    "intro": "Diga quais cartas você procura e quais pode dar: o site encontra os jogadores que têm o que falta para você e procuram o que você tem. De graça, e no mundo todo.",
+    "cta": "Escolher minhas cartas",
+    "signIn": "Já tenho uma conta",
+    "facts": {
+      "cards": "{count} cartas",
+      "sets": "{count} coleções",
+      "free": "Gratuito e <source>open source</source>"
+    },
+    "steps": {
+      "heading": "Como funciona",
+      "list": [
+        {
+          "title": "Escolha as cartas que você quer",
+          "text": "Todas as cartas do Pokémon TCG Pocket estão aqui, coleção por coleção."
+        },
+        {
+          "title": "Adicione as que você pode dar",
+          "text": "Suas cartas repetidas, uma por uma ou uma raridade inteira de uma vez."
+        },
+        {
+          "title": "Encontre jogadores para trocar",
+          "text": "Veja com quem trocar, adicione como amigo e faça a troca no jogo."
+        }
+      ]
+    },
+    "features": {
+      "heading": "Mais do que uma lista de trocas",
+      "list": [
+        {
+          "title": "Combinações automáticas",
+          "text": "Chega de escrever ou rolar posts: só aparecem trocas possíveis, entre cartas da mesma raridade."
+        },
+        {
+          "title": "Mensagens",
+          "text": "Combine a troca com o outro jogador, sem sair do site."
+        },
+        {
+          "title": "QR codes de amigo",
+          "text": "Escaneie o código de um jogador no jogo, em vez de digitar 16 dígitos."
+        },
+        {
+          "title": "Pacotes para abrir",
+          "text": "Veja quais pacotes têm mais cartas da sua lista de desejos."
+        },
+        {
+          "title": "Poeira Cintilante",
+          "text": "Saiba quanto custam seus desejos antes de trocar."
+        },
+        {
+          "title": "Notificações por e-mail",
+          "text": "Fique sabendo das novas propostas por e-mail, e desative quando quiser."
+        }
+      ]
+    },
+    "sets": {
+      "heading": "Todas as coleções do Pokémon TCG Pocket",
+      "text": "Desejos e ofertas de cada coleção, de Dominação Genética até a mais recente."
+    },
+    "faq": {
+      "heading": "Perguntas sobre trocas",
+      "more": "Todas as perguntas, e como usar o site"
+    },
+    "final": {
+      "heading": "Encontre as cartas que faltam para você"
+    }
+  },
+  "help": {
+    "title": "Como trocar cartas no Pokémon TCG Pocket: guia e perguntas frequentes",
+    "description": "Como funcionam as trocas no Pokémon TCG Pocket: quais cartas podem ser trocadas, quanto custam em Poeira Cintilante, o que substituiu os Tokens de Troca e como encontrar jogadores para trocar online.",
+    "heading": "Como trocar cartas no Pokémon TCG Pocket",
+    "intro": "Boas-vindas ao <site>pokemon-tcg.exchange</site>, o centro de trocas dos jogadores de Pokémon TCG Pocket! Este guia explica como funcionam as trocas no jogo e como o site encontra jogadores para você trocar online.",
+    "rules": {
+      "heading": "Como funcionam as trocas no jogo",
+      "items": [
+        "Você só pode trocar com jogadores da sua <strong>lista de amigos</strong>.",
+        "As duas cartas precisam ter a <strong>mesma raridade</strong>: uma carta ◊◊ por outra carta ◊◊.",
+        "Algumas cartas <strong>não podem ser trocadas</strong>: as cartas ☆☆☆, as cartas coroa e as cartas promocionais.",
+        "A partir de ◊◊◊, uma troca custa <strong>Poeira Cintilante</strong> aos dois jogadores.",
+        "Cada troca usa <strong>energia de troca</strong>, que volta com o tempo ou com Ampulhetas de Troca.",
+        "Os dois jogadores precisam aceitar a troca."
+      ],
+      "costs": "Quanto custa uma troca",
+      "rarity": "Raridade",
+      "cost": "Poeira Cintilante",
+      "free": "Grátis",
+      "notTradeable": "Não pode ser trocada"
+    },
+    "site": {
+      "heading": "Como encontrar jogadores para trocar online",
+      "intro": "O jogo só deixa você trocar com amigos, e não ajuda a encontrá-los. É para isso que serve o <site>pokemon-tcg.exchange</site>:",
+      "items": [
+        "<strong>Seus desejos:</strong> escolha as cartas que você quer.",
+        "<strong>Suas ofertas:</strong> escolha as cartas que você pode dar.",
+        "<strong>Seu ID de Amigo:</strong> os jogadores que combinam com você usam ele para te adicionar como amigo.",
+        "<strong>Suas combinações:</strong> o site encontra os jogadores que dão o que você quer e querem o que você dá.",
+        "<strong>Suas trocas:</strong> veja as propostas, converse com os outros jogadores e atualize suas listas quando quiser."
+      ],
+      "outro": "A troca em si é feita no jogo, entre amigos. O site é gratuito e nunca pede sua conta do jogo."
+    },
+    "steps": {
+      "heading": "Como usar o site, passo a passo",
+      "wants": {
+        "title": "Escolha as cartas que você quer",
+        "text": "Veja todas as cartas do Pokémon TCG Pocket e filtre por coleção, raridade ou nome para achar as que faltam para você.",
+        "alt": "As cartas que você procura"
+      },
+      "offers": {
+        "title": "Escolha as cartas que você pode oferecer",
+        "text": "Adicione as cartas repetidas que você pode trocar. Quanto mais você oferece, mais combinações recebe. Com um <strong>coringa</strong>, você oferece num só clique todas as suas cartas de uma raridade em uma coleção, menos as que você procura.",
+        "alt": "As cartas que você pode oferecer"
+      },
+      "friendId": {
+        "title": "Digite seu ID de Amigo",
+        "text": "Seu ID de Amigo é um número de 16 dígitos do Pokémon TCG Pocket. Para encontrá-lo:",
+        "items": [
+          "toque no seu avatar ou no seu nome no jogo,",
+          "seu ID de Amigo aparece no alto do seu perfil,",
+          "digite ele no site, sem hifens."
+        ],
+        "alt": "O ID de Amigo na tela do perfil"
+      },
+      "matches": {
+        "title": "Receba combinações e propostas",
+        "text": "O site compara suas listas com as dos outros jogadores. Para cada combinação, você vê:",
+        "items": [
+          "as cartas que vocês podem trocar, e quanto custam em Poeira Cintilante,",
+          "o apelido e o ID de Amigo do outro jogador, com um QR code para adicioná-lo,",
+          "quando ele passou por aqui pela última vez, e um jeito de escrever para ele."
+        ],
+        "alt": "Suas combinações e propostas"
+      },
+      "account": {
+        "title": "Mantenha sua conta em dia",
+        "text": "Escolha o mesmo apelido e o mesmo ícone do jogo, diga quais raridades você aceita trocar e edite suas listas conforme sua coleção cresce.",
+        "alt": "As configurações da sua conta"
+      }
+    },
+    "packs": {
+      "heading": "Quais pacotes abrir",
+      "text": "No menu Estatísticas da sua conta, o site conta as cartas da sua lista de desejos em cada pacote:",
+      "items": [
+        "<strong>veja num relance</strong> quais pacotes têm mais cartas que faltam para você,",
+        "<strong>abra primeiro os certos</strong>, e troque pelas outras."
+      ],
+      "alt": "Os melhores pacotes para a sua lista de desejos"
+    },
+    "faq": {
+      "heading": "Perguntas frequentes",
+      "list": [
+        {
+          "question": "Como trocar os Tokens de Troca no Pokémon TCG Pocket?",
+          "answer": "Os Tokens de Troca não existem mais: a Poeira Cintilante os substituiu em julho de 2025, e os tokens que os jogadores tinham foram convertidos em Poeira Cintilante. Agora as trocas são pagas com Poeira Cintilante."
+        },
+        {
+          "question": "Como conseguir Poeira Cintilante?",
+          "answer": "Você ganha Poeira Cintilante quando obtém uma carta que já tem, e com missões e eventos."
+        },
+        {
+          "question": "Quais cartas não podem ser trocadas?",
+          "answer": "As cartas de três estrelas (imersivas), as cartas coroa e as cartas promocionais não podem ser trocadas. O site mostra essas cartas com 🚫 e as deixa fora das propostas."
+        },
+        {
+          "question": "Posso trocar com qualquer jogador online?",
+          "answer": "Só com seus amigos no jogo. Quando o site encontra uma combinação para você, adicione o outro jogador com o ID de Amigo ou o QR code dele, e comece a troca no jogo."
+        },
+        {
+          "question": "Como encontro meu ID de Amigo?",
+          "answer": "Toque no seu avatar ou no seu nome no jogo: seu ID de Amigo aparece no alto do seu perfil. Digite os 16 dígitos no site, sem hifens."
+        },
+        {
+          "question": "Por que as cartas de Parceiros Iniciais (SP1) têm propostas próprias?",
+          "answer": "As cartas do pacote especial Parceiros Iniciais só podem ser trocadas por cartas do mesmo pacote, então o site procura combinações para elas separadamente."
+        },
+        {
+          "question": "Posso trocar Pontos de Pacote por cartas?",
+          "answer": "Sim, no jogo: abrir pacotes de uma coleção dá pontos, que você gasta em uma carta dessa coleção. Toque em uma carta no site para ver quantos pontos ela custa."
+        },
+        {
+          "question": "Posso mudar meus desejos ou minhas ofertas depois?",
+          "answer": "Sim, a qualquer momento na sua conta. Listas atualizadas trazem combinações melhores."
+        },
+        {
+          "question": "Como excluo minha conta?",
+          "answer": "No fim da página Conta. Suas listas, seu e-mail, sua senha e seu ID de Amigo são excluídos para sempre."
+        }
+      ]
+    },
+    "contact": {
+      "heading": "Fale com a gente",
+      "text": "Uma pergunta, uma ideia, um problema? Escreva para <mail>help@pokemon-tcg.exchange</mail>."
+    },
+    "cta": "Encontrar jogadores para trocar"
+  }
+}

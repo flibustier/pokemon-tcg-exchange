@@ -1,0 +1,200 @@
+{
+  "hint": "Diese Seite auf Deutsch",
+  "home": {
+    "title": "Pokémon TCG Pocket Exchange Center: Karten online tauschen",
+    "description": "Tausche deine Pokémon TCG Pocket Karten kostenlos online. Sag, welche Karten du suchst und welche du abgeben kannst: Die Seite findet Tauschpartner auf der ganzen Welt.",
+    "heading": "Tausche deine Pokémon TCG Pocket Karten online",
+    "intro": "Sag, welche Karten du suchst und welche du abgeben kannst: Die Seite findet die Spieler, die haben, was dir fehlt, und suchen, was du hast. Kostenlos und auf der ganzen Welt.",
+    "cta": "Meine Karten wählen",
+    "signIn": "Ich habe schon ein Konto",
+    "facts": {
+      "cards": "{count} Karten",
+      "sets": "{count} Erweiterungen",
+      "free": "Kostenlos und <source>Open Source</source>"
+    },
+    "steps": {
+      "heading": "So funktioniert’s",
+      "list": [
+        {
+          "title": "Wähle die Karten, die du suchst",
+          "text": "Alle Karten von Pokémon TCG Pocket sind dabei, Erweiterung für Erweiterung."
+        },
+        {
+          "title": "Füge die hinzu, die du abgeben kannst",
+          "text": "Deine doppelten Karten, einzeln oder eine ganze Seltenheit auf einmal."
+        },
+        {
+          "title": "Finde Tauschpartner",
+          "text": "Sieh, mit wem du tauschen kannst, füge die Person als Freund hinzu und tauscht im Spiel."
+        }
+      ]
+    },
+    "features": {
+      "heading": "Mehr als eine Tauschliste",
+      "list": [
+        {
+          "title": "Automatische Treffer",
+          "text": "Keine Beiträge mehr schreiben oder durchsuchen: nur Tausche, die möglich sind, zwischen Karten derselben Seltenheit."
+        },
+        {
+          "title": "Nachrichten",
+          "text": "Sprich einen Tausch mit dem anderen Spieler ab, ohne die Seite zu verlassen."
+        },
+        {
+          "title": "Freundes-QR-Codes",
+          "text": "Scanne den Code eines Spielers im Spiel, statt 16 Ziffern einzutippen."
+        },
+        {
+          "title": "Welche Booster du öffnen solltest",
+          "text": "Sieh, welche Booster die meisten Karten deiner Wunschliste enthalten."
+        },
+        {
+          "title": "Funkelstaub",
+          "text": "Wisse, was deine Wünsche kosten, bevor du tauschst."
+        },
+        {
+          "title": "Benachrichtigungen per E-Mail",
+          "text": "Erfahre per E-Mail von neuen Vorschlägen, und schalte es jederzeit ab."
+        }
+      ]
+    },
+    "sets": {
+      "heading": "Alle Erweiterungen von Pokémon TCG Pocket",
+      "text": "Wünsche und Angebote für jede Erweiterung, von Unschlagbare Gene bis zur neuesten."
+    },
+    "faq": {
+      "heading": "Fragen zum Tauschen",
+      "more": "Alle Fragen, und wie du die Seite nutzt"
+    },
+    "final": {
+      "heading": "Finde die Karten, die dir fehlen"
+    }
+  },
+  "help": {
+    "title": "Karten tauschen in Pokémon TCG Pocket: Anleitung & FAQ",
+    "description": "So funktioniert das Tauschen in Pokémon TCG Pocket: welche Karten tauschbar sind, wie viel Funkelstaub sie kosten, was die Tausch-Marken ersetzt hat und wie du online Tauschpartner findest.",
+    "heading": "So tauschst du Karten in Pokémon TCG Pocket",
+    "intro": "Willkommen bei <site>pokemon-tcg.exchange</site>, der Tauschbörse für Spieler von Pokémon TCG Pocket! Diese Anleitung erklärt, wie das Tauschen im Spiel funktioniert und wie die Seite online Tauschpartner für dich findet.",
+    "rules": {
+      "heading": "So funktioniert das Tauschen im Spiel",
+      "items": [
+        "Du kannst nur mit Spielern auf deiner <strong>Freundesliste</strong> tauschen.",
+        "Beide Karten müssen die <strong>gleiche Seltenheit</strong> haben: eine ◊◊-Karte gegen eine andere ◊◊-Karte.",
+        "Manche Karten sind <strong>nicht tauschbar</strong>: ☆☆☆-Karten, Kronen-Karten und Promo-Karten.",
+        "Ab ◊◊◊ kostet ein Tausch <strong>Funkelstaub</strong>, und zwar beide Spieler.",
+        "Jeder Tausch verbraucht <strong>Tausch-Ausdauer</strong>, die mit der Zeit oder mit Tausch-Sanduhren zurückkommt.",
+        "Beide Spieler müssen den Tausch annehmen."
+      ],
+      "costs": "Was ein Tausch kostet",
+      "rarity": "Seltenheit",
+      "cost": "Funkelstaub",
+      "free": "Kostenlos",
+      "notTradeable": "Nicht tauschbar"
+    },
+    "site": {
+      "heading": "So findest du online Tauschpartner",
+      "intro": "Im Spiel kannst du nur mit Freunden tauschen, und es hilft dir nicht, welche zu finden. Genau dafür gibt es <site>pokemon-tcg.exchange</site>:",
+      "items": [
+        "<strong>Deine Wunschliste:</strong> Wähle die Karten, die du suchst.",
+        "<strong>Deine Angebote:</strong> Wähle die Karten, die du abgeben kannst.",
+        "<strong>Deine Freundes-ID:</strong> Damit fügen dich die passenden Spieler als Freund hinzu.",
+        "<strong>Deine Treffer:</strong> Die Seite findet die Spieler, die abgeben, was du suchst, und suchen, was du abgibst.",
+        "<strong>Deine Tausche:</strong> Sieh dir die Vorschläge an, schreib den anderen Spielern und ändere deine Listen jederzeit."
+      ],
+      "outro": "Der Tausch selbst findet im Spiel statt, zwischen Freunden. Die Seite ist kostenlos und fragt nie nach deinem Spielkonto."
+    },
+    "steps": {
+      "heading": "Die Seite Schritt für Schritt",
+      "wants": {
+        "title": "Wähle die Karten, die du suchst",
+        "text": "Durchstöbere alle Karten von Pokémon TCG Pocket und filtere nach Erweiterung, Seltenheit oder Name, um die zu finden, die dir fehlen.",
+        "alt": "Die Karten, die du suchst"
+      },
+      "offers": {
+        "title": "Wähle die Karten, die du anbieten kannst",
+        "text": "Füge die doppelten Karten hinzu, die du abgeben kannst. Je mehr du anbietest, desto mehr Treffer bekommst du. Mit einem <strong>Joker</strong> bietest du mit einem Klick alle deine Karten einer Seltenheit in einer Erweiterung an, außer denen, die du suchst.",
+        "alt": "Die Karten, die du anbieten kannst"
+      },
+      "friendId": {
+        "title": "Gib deine Freundes-ID ein",
+        "text": "Deine Freundes-ID ist eine 16-stellige Nummer von Pokémon TCG Pocket. So findest du sie:",
+        "items": [
+          "tippe im Spiel auf deinen Avatar oder deinen Namen,",
+          "deine Freundes-ID steht oben in deinem Profil,",
+          "gib sie auf der Seite ohne Bindestriche ein."
+        ],
+        "alt": "Die Freundes-ID auf dem Profilbildschirm"
+      },
+      "matches": {
+        "title": "Erhalte Treffer und Vorschläge",
+        "text": "Die Seite vergleicht deine Listen mit denen der anderen Spieler. Für jeden Treffer siehst du:",
+        "items": [
+          "die Karten, die ihr tauschen könnt, und was sie an Funkelstaub kosten,",
+          "den Spielernamen und die Freundes-ID des anderen Spielers, mit einem QR-Code, um ihn hinzuzufügen,",
+          "wann er zuletzt da war, und wie du ihm schreiben kannst."
+        ],
+        "alt": "Deine Treffer und Vorschläge"
+      },
+      "account": {
+        "title": "Halte dein Konto aktuell",
+        "text": "Wähle denselben Spielernamen und dasselbe Symbol wie im Spiel, gib an, welche Seltenheiten du tauschen möchtest, und pass deine Listen an, während deine Sammlung wächst.",
+        "alt": "Die Einstellungen deines Kontos"
+      }
+    },
+    "packs": {
+      "heading": "Welche Booster du öffnen solltest",
+      "text": "Im Menü Statistiken deines Kontos zählt die Seite die Karten deiner Wunschliste in jedem Booster:",
+      "items": [
+        "<strong>Sieh auf einen Blick</strong>, welche Booster die meisten Karten enthalten, die dir fehlen,",
+        "<strong>öffne zuerst die richtigen</strong> und tausche für die anderen."
+      ],
+      "alt": "Die besten Booster für deine Wunschliste"
+    },
+    "faq": {
+      "heading": "Häufige Fragen",
+      "list": [
+        {
+          "question": "Wie tausche ich Tausch-Marken in Pokémon TCG Pocket ein?",
+          "answer": "Tausch-Marken gibt es nicht mehr: Funkelstaub hat sie im Juli 2025 ersetzt, und die Marken der Spieler wurden in Funkelstaub umgewandelt. Tausche werden jetzt mit Funkelstaub bezahlt."
+        },
+        {
+          "question": "Wie bekomme ich Funkelstaub?",
+          "answer": "Du bekommst Funkelstaub, wenn du eine Karte erhältst, die du schon hast, sowie durch Missionen und Events."
+        },
+        {
+          "question": "Welche Karten kann man nicht tauschen?",
+          "answer": "Karten mit drei Sternen (immersiv), Kronen-Karten und Promo-Karten sind nicht tauschbar. Die Seite zeigt sie mit 🚫 an und lässt sie aus den Vorschlägen heraus."
+        },
+        {
+          "question": "Kann ich online mit jedem Spieler tauschen?",
+          "answer": "Nur mit deinen Freunden im Spiel. Wenn die Seite einen Treffer für dich findet, füge den anderen Spieler mit seiner Freundes-ID oder seinem QR-Code hinzu und starte dann den Tausch im Spiel."
+        },
+        {
+          "question": "Wo finde ich meine Freundes-ID?",
+          "answer": "Tippe im Spiel auf deinen Avatar oder deinen Namen: Deine Freundes-ID steht oben in deinem Profil. Gib ihre 16 Ziffern auf der Seite ohne Bindestriche ein."
+        },
+        {
+          "question": "Warum haben die Karten von Erste Partner (SP1) eigene Vorschläge?",
+          "answer": "Karten aus dem Spezial-Booster Erste Partner können nur gegen Karten aus demselben Booster getauscht werden, deshalb sucht die Seite für sie getrennt nach Treffern."
+        },
+        {
+          "question": "Kann ich Pack-Punkte gegen Karten eintauschen?",
+          "answer": "Ja, im Spiel: Wenn du Booster einer Erweiterung öffnest, bekommst du Punkte, die du für eine Karte dieser Erweiterung ausgeben kannst. Tippe auf der Seite auf eine Karte, um zu sehen, wie viele Punkte sie kostet."
+        },
+        {
+          "question": "Kann ich meine Wunschliste oder meine Angebote später ändern?",
+          "answer": "Ja, jederzeit in deinem Konto. Aktuelle Listen bringen dir bessere Treffer."
+        },
+        {
+          "question": "Wie lösche ich mein Konto?",
+          "answer": "Ganz unten auf der Seite Konto. Deine Listen, deine E-Mail-Adresse, dein Passwort und deine Freundes-ID werden endgültig gelöscht."
+        }
+      ]
+    },
+    "contact": {
+      "heading": "Kontakt",
+      "text": "Eine Frage, eine Idee, ein Problem? Schreib uns an <mail>help@pokemon-tcg.exchange</mail>."
+    },
+    "cta": "Tauschpartner finden"
+  }
+}

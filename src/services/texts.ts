@@ -1,8 +1,37 @@
 // What the app (i18n.ts) and the pages built by Astro (src/site) share about the texts. Nothing here
 // needs a browser.
 
-export const LOCALES = { en: 'English', es: 'Español', fr: 'Français', it: 'Italiano' } as const
+export const LOCALES = {
+  en: 'English',
+  es: 'Español',
+  fr: 'Français',
+  it: 'Italiano',
+  de: 'Deutsch',
+  pt: 'Português',
+  ja: '日本語',
+  ko: '한국어',
+  zh: '繁體中文',
+} as const
 export type Locale = keyof typeof LOCALES
+
+// The language as HTML and search engines name it. The game is in the Portuguese of Brazil, and in
+// Chinese written with traditional characters: without "Hant", browsers may draw simplified ones.
+const TAGS: Partial<Record<Locale, string>> = { pt: 'pt-BR', zh: 'zh-Hant' }
+export const languageTag = (locale: Locale) => TAGS[locale] ?? locale
+
+// For og:locale, which wants a country
+const COUNTRIES: Record<Locale, string> = {
+  en: 'US',
+  es: 'ES',
+  fr: 'FR',
+  it: 'IT',
+  de: 'DE',
+  pt: 'BR',
+  ja: 'JP',
+  ko: 'KR',
+  zh: 'TW',
+}
+export const openGraphLocale = (locale: Locale) => `${locale}_${COUNTRIES[locale]}`
 
 export const DEFAULT_LOCALE: Locale = 'en'
 export const locales = Object.keys(LOCALES) as Locale[]

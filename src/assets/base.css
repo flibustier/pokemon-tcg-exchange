@@ -220,6 +220,12 @@
   font-display: swap;
 }
 
+/* Japanese, Korean and Chinese come from the fonts of the system. Korean breaks lines between words,
+   as it is written, not between any two syllables. */
+:lang(ko) {
+  word-break: keep-all;
+}
+
 body {
   min-height: 100vh;
   display: flex;

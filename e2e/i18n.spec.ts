@@ -111,9 +111,15 @@ test.describe('language', () => {
     { languages: ['es-MX', 'en'], lang: 'es', heading: 'Inicia sesión en tu cuenta' },
     { languages: ['fr-FR', 'en'], lang: 'fr', heading: 'Connecte-toi à ton compte' },
     { languages: ['it-IT'], lang: 'it', heading: 'Accedi al tuo account' },
-    // The app has no Catalan and no German yet: the next language of the browser, or English
+    { languages: ['de-DE'], lang: 'de', heading: 'Melde dich bei deinem Konto an' },
+    // Brazilian Portuguese and traditional Chinese, as in the game, whatever the country
+    { languages: ['pt-PT'], lang: 'pt-BR', heading: 'Entre na sua conta' },
+    { languages: ['ja-JP'], lang: 'ja', heading: 'アカウントにログイン' },
+    { languages: ['ko-KR'], lang: 'ko', heading: '계정에 로그인' },
+    { languages: ['zh-TW'], lang: 'zh-Hant', heading: '登入你的帳號' },
+    // The app has no Catalan and no Dutch: the next language of the browser, or English
     { languages: ['ca', 'es', 'en'], lang: 'es', heading: 'Inicia sesión en tu cuenta' },
-    { languages: ['de-DE'], lang: 'en', heading: 'Sign in to your account' },
+    { languages: ['nl-NL'], lang: 'en', heading: 'Sign in to your account' },
     { languages: [], lang: 'en', heading: 'Sign in to your account' },
   ]) {
     test(`of a browser in [${languages}] is ${lang}`, async ({ page }) => {
@@ -187,6 +193,19 @@ test.describe('in the language of the player', () => {
       await page.getByPlaceholder('Chercher une carte').fill(search)
       await expect(page.locator('#A1 .card:visible')).toHaveCount(2)
       await expect(page.locator('#A1 .card:visible').first()).toContainText('Bulbizarre')
+    })
+  }
+
+  // As typed on a Japanese keyboard, before or without the conversion to katakana
+  for (const search of ['ふしぎだね', 'フシギダネ', 'ﾌｼｷﾞﾀﾞﾈ']) {
+    test(`a card is found in Japanese as ${search}`, async ({ page }) => {
+      await prepare(page, ['ja-JP'])
+      await signIn(page)
+      await page.goto('/account/wishlist')
+
+      await page.getByPlaceholder('カード名で検索').fill(search)
+      await expect(page.locator('#A1 .card:visible')).toHaveCount(2)
+      await expect(page.locator('#A1 .card:visible').first()).toContainText('フシギダネ')
     })
   }
 
@@ -329,7 +348,7 @@ test.describe('public pages', () => {
   })
 
   test('offer nothing in the language of the page', async ({ page }) => {
-    await prepare(page, ['de-DE', 'en', 'fr'])
+    await prepare(page, ['nl-NL', 'en', 'fr'])
     await page.goto('/help')
     await expect(page.locator('h1')).toBeVisible()
     await expect(hint(page)).toHaveCount(0)

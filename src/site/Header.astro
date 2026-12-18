@@ -18,7 +18,7 @@ import UserIcon from '@/components/icons/UserIcon.vue'
 interface Props {
   locale?: Locale
   // The languages of the page, for the switcher
-  alternates?: { locale: Locale; name: string; href: string }[]
+  alternates?: { locale: Locale; tag: string; name: string; href: string }[]
 }
 
 const { locale = DEFAULT_LOCALE, alternates = [] } = Astro.props
@@ -67,7 +67,7 @@ const account = [
           {alternates.map((alternate) => (
             <option
               value={alternate.href}
-              lang={alternate.locale}
+              lang={alternate.tag}
               selected={alternate.locale === locale}
             >
               {alternate.name}
@@ -145,7 +145,7 @@ const account = [
           {alternates.map((alternate) => (
             <option
               value={alternate.href}
-              lang={alternate.locale}
+              lang={alternate.tag}
               selected={alternate.locale === locale}
             >
               {alternate.name}

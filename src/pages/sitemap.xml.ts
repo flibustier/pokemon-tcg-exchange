@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro'
 
+import { languageTag } from '@/services/texts'
 import { defaultOf, publicPages } from '@/site/pages'
 
 // The public pages and their languages, for search engines
@@ -13,7 +14,7 @@ export const GET: APIRoute = ({ site }) => {
     return [
       '  <url>',
       `    <loc>${absolute(page.address)}</loc>`,
-      ...page.alternates.map(({ locale, address }) => link(locale, address)),
+      ...page.alternates.map(({ locale, address }) => link(languageTag(locale), address)),
       ...(english ? [link('x-default', english)] : []),
       '  </url>',
     ].join('\n')
