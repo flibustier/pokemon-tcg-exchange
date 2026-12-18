@@ -14,7 +14,8 @@
     "format": "prettier --write src/",
     "deploy": "./scripts/deploy.sh",
     "convert": "./scripts/convert.sh",
-    "upload": "./scripts/upload_images.sh"
+    "upload": "./scripts/upload_images.sh",
+    "avatars": "node scripts/avatars.mjs"
   },
   "dependencies": {
     "@sentry/browser": "11.10.0",

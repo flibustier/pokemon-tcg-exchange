@@ -12,7 +12,7 @@ import { getUserInfo, setLogOut, setUserInfo, userInfo, type RarityRule } from '
 import { deleteAccount, updateUser } from '@/services/api'
 import { serverText, t } from '@/services/i18n'
 
-const MAX_AVATAR_NUMBER = 123
+const MAX_AVATAR_NUMBER = 144
 const languages = ['ENG', 'SPA', 'FRA', 'GER', 'ITA', 'POR', 'JPN', 'KOR', 'CHT']
 
 const router = useRouter()
