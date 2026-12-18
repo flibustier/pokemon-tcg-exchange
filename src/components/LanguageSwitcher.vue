@@ -1,13 +1,13 @@
 <script setup lang="ts">
 import { locale, setLocale, t } from '@/services/i18n'
-import { LOCALES, type Locale } from '@/services/texts'
+import { languageTag, LOCALES, type Locale } from '@/services/texts'
 
 const pick = (event: Event) => setLocale((event.target as HTMLSelectElement).value as Locale)
 </script>
 
 <template>
   <select class="language" :aria-label="t('app.language')" :value="locale" @change="pick">
-    <option v-for="(name, code) in LOCALES" :key="code" :value="code" :lang="code">
+    <option v-for="(name, code) in LOCALES" :key="code" :value="code" :lang="languageTag(code)">
       {{ name }}
     </option>
   </select>

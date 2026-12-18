@@ -2,7 +2,14 @@
 import '@/assets/base.css'
 import '@/assets/header.css'
 
-import { DEFAULT_LOCALE, locales, localePath, type Locale } from '@/services/texts'
+import {
+  DEFAULT_LOCALE,
+  languageTag,
+  locales,
+  localePath,
+  openGraphLocale,
+  type Locale,
+} from '@/services/texts'
 
 interface Props {
   title: string
@@ -23,7 +30,7 @@ const image = absolute('/images/open-graph.png')
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html lang={languageTag(locale)}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -63,7 +70,7 @@ const image = absolute('/images/open-graph.png')
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:image" content={image} />
-        <meta property="og:locale" content={locale} />
+        <meta property="og:locale" content={openGraphLocale(locale)} />
         <meta property="twitter:card" content="summary_large_image" />
         <meta property="twitter:url" content={url} />
         <meta property="twitter:title" content={title} />
@@ -74,7 +81,11 @@ const image = absolute('/images/open-graph.png')
     {indexed && translated && (
       <>
         {locales.map((other) => (
-          <link rel="alternate" hreflang={other} href={absolute(localePath(other, path))} />
+          <link
+            rel="alternate"
+            hreflang={languageTag(other)}
+            href={absolute(localePath(other, path))}
+          />
         ))}
         <link rel="alternate" hreflang="x-default" href={absolute(path)} />
       </>

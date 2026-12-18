@@ -9,6 +9,7 @@ import {
   formatText,
   isLocale,
   languageOf,
+  languageTag,
   LOCALE_KEY,
   localePath,
   type Locale,
@@ -34,6 +35,11 @@ const loaders: Record<Locale, () => Promise<Texts>> = {
   es: () => texts(import('@/locales/es.json'), import('virtual:card-names/es')),
   fr: () => texts(import('@/locales/fr.json'), import('virtual:card-names/fr')),
   it: () => texts(import('@/locales/it.json'), import('virtual:card-names/it')),
+  de: () => texts(import('@/locales/de.json'), import('virtual:card-names/de')),
+  pt: () => texts(import('@/locales/pt.json'), import('virtual:card-names/pt')),
+  ja: () => texts(import('@/locales/ja.json'), import('virtual:card-names/ja')),
+  ko: () => texts(import('@/locales/ko.json'), import('virtual:card-names/ko')),
+  zh: () => texts(import('@/locales/zh.json'), import('virtual:card-names/zh')),
 }
 
 // Together: when both fail, the second error must not stay without a handler
@@ -68,7 +74,7 @@ const load = async (to: Locale) => {
 
   current.value = loaded
   locale.value = to
-  document.documentElement.lang = to
+  document.documentElement.lang = languageTag(to)
 }
 
 // Resolves when the texts are there. If they cannot be loaded, the app starts in English.
@@ -110,11 +116,13 @@ export const rarityName = (rarity: string) => {
 export const cardName = ({ id, name }: Pick<Card, 'id' | 'name'>) =>
   current.value.cardNames[id] ?? current.value.cardNames[name] ?? name
 
-// Without case and accents: "evoli" finds "Évoli"
+// Without case and accents: "evoli" finds "Évoli". In Japanese, hiragana find the katakana of the
+// names (ぴかちゅう, ピカチュウ), and so do half-width katakana (NFKD makes them full width).
 export const searchable = (text: string) =>
   text
-    .normalize('NFD')
+    .normalize('NFKD')
     .replace(/\p{Mn}/gu, '')
+    .replace(/[\u3041-\u3096]/g, (hiragana) => String.fromCharCode(hiragana.charCodeAt(0) + 0x60))
     .toLowerCase()
 
 // A card is found by the name shown and by its English one
@@ -131,4 +139,4 @@ export const cardSetLogo = (card: Card) => logoOfCard(card, locale.value)
 
 // Dates in the language of the texts, written as in the player's country when the browser tells it
 export const dateLocale = () =>
-  navigator.languages.find((tag) => languageOf(tag) === locale.value) ?? locale.value
+  navigator.languages.find((tag) => languageOf(tag) === locale.value) ?? languageTag(locale.value)

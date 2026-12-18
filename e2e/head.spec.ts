@@ -22,6 +22,7 @@ const meta = (page: Page, name: string) => page.locator(`meta[property="${name}"
 
 test.describe('head', () => {
   test.use({ javaScriptEnabled: false })
+
   test.beforeEach(({ page }) => blockOtherHosts(page))
 
   for (const { path, title, lang = 'en' } of [
@@ -31,6 +32,11 @@ test.describe('head', () => {
     { path: '/help', title: titleOf('help', 'en') },
     { path: '/es/help', title: titleOf('help', 'es'), lang: 'es' },
     { path: '/fr/help', title: titleOf('help', 'fr'), lang: 'fr' },
+    { path: '/de/help', title: titleOf('help', 'de'), lang: 'de' },
+    { path: '/pt/help', title: titleOf('help', 'pt'), lang: 'pt-BR' },
+    { path: '/ja/', title: titleOf('home', 'ja'), lang: 'ja' },
+    { path: '/ko/help', title: titleOf('help', 'ko'), lang: 'ko' },
+    { path: '/zh/help', title: titleOf('help', 'zh'), lang: 'zh-Hant' },
   ]) {
     test(`${path} has its own title and address`, async ({ page }) => {
       await page.goto(path)
@@ -44,7 +50,7 @@ test.describe('head', () => {
     })
   }
 
-  for (const path of ['/help', '/es/help', '/fr/help', '/it/help']) {
+  for (const path of ['/help', '/es/help', '/fr/help', '/it/help', '/ja/help', '/zh/help']) {
     test(`${path} names the page in the other languages`, async ({ page }) => {
       await page.goto(path)
       for (const [language, address] of [
@@ -52,6 +58,11 @@ test.describe('head', () => {
         ['es', '/es/help'],
         ['fr', '/fr/help'],
         ['it', '/it/help'],
+        ['de', '/de/help'],
+        ['pt-BR', '/pt/help'],
+        ['ja', '/ja/help'],
+        ['ko', '/ko/help'],
+        ['zh-Hant', '/zh/help'],
         ['x-default', '/help'],
       ]) {
         await expect(page.locator(`link[rel="alternate"][hreflang="${language}"]`)).toHaveAttribute(
@@ -77,9 +88,13 @@ test.describe('head', () => {
     for (const path of ['/login', '/', '/es/', '/fr/', '/help', '/es/help', '/fr/help', '/sets/']) {
       expect(listed).toContain(SITE + path)
     }
+    for (const path of ['/de/', '/pt/help', '/ja/help', '/ko/', '/zh/help']) {
+      expect(listed).toContain(SITE + path)
+    }
     expect(listed).toContain(`${SITE}/sets/dual-fusion`)
     expect(new Set(listed).size).toBe(listed.length)
     expect(sitemap).toContain(`hreflang="fr" href="${SITE}/fr/help"`)
+    expect(sitemap).toContain(`hreflang="zh-Hant" href="${SITE}/zh/help"`)
   })
 })
 
