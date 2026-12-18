@@ -87,6 +87,11 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://pokemon-tcg.exchange/es/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pokemon-tcg.exchange/fr/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://pokemon-tcg.exchange/it/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pokemon-tcg.exchange/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pokemon-tcg.exchange/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pokemon-tcg.exchange/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://pokemon-tcg.exchange/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pokemon-tcg.exchange/zh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pokemon-tcg.exchange/"/>
   </url>
   <url>
@@ -95,6 +100,11 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://pokemon-tcg.exchange/es/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pokemon-tcg.exchange/fr/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://pokemon-tcg.exchange/it/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pokemon-tcg.exchange/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pokemon-tcg.exchange/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pokemon-tcg.exchange/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://pokemon-tcg.exchange/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pokemon-tcg.exchange/zh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pokemon-tcg.exchange/"/>
   </url>
   <url>
@@ -103,6 +113,11 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://pokemon-tcg.exchange/es/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pokemon-tcg.exchange/fr/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://pokemon-tcg.exchange/it/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pokemon-tcg.exchange/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pokemon-tcg.exchange/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pokemon-tcg.exchange/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://pokemon-tcg.exchange/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pokemon-tcg.exchange/zh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pokemon-tcg.exchange/"/>
   </url>
   <url>
@@ -111,6 +126,76 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://pokemon-tcg.exchange/es/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pokemon-tcg.exchange/fr/"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://pokemon-tcg.exchange/it/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pokemon-tcg.exchange/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pokemon-tcg.exchange/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pokemon-tcg.exchange/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://pokemon-tcg.exchange/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pokemon-tcg.exchange/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pokemon-tcg.exchange/"/>
+  </url>
+  <url>
+    <loc>https://pokemon-tcg.exchange/de/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pokemon-tcg.exchange/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pokemon-tcg.exchange/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pokemon-tcg.exchange/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pokemon-tcg.exchange/it/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pokemon-tcg.exchange/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pokemon-tcg.exchange/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pokemon-tcg.exchange/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://pokemon-tcg.exchange/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pokemon-tcg.exchange/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pokemon-tcg.exchange/"/>
+  </url>
+  <url>
+    <loc>https://pokemon-tcg.exchange/pt/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pokemon-tcg.exchange/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pokemon-tcg.exchange/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pokemon-tcg.exchange/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pokemon-tcg.exchange/it/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pokemon-tcg.exchange/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pokemon-tcg.exchange/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pokemon-tcg.exchange/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://pokemon-tcg.exchange/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pokemon-tcg.exchange/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pokemon-tcg.exchange/"/>
+  </url>
+  <url>
+    <loc>https://pokemon-tcg.exchange/ja/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pokemon-tcg.exchange/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pokemon-tcg.exchange/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pokemon-tcg.exchange/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pokemon-tcg.exchange/it/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pokemon-tcg.exchange/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pokemon-tcg.exchange/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pokemon-tcg.exchange/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://pokemon-tcg.exchange/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pokemon-tcg.exchange/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pokemon-tcg.exchange/"/>
+  </url>
+  <url>
+    <loc>https://pokemon-tcg.exchange/ko/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pokemon-tcg.exchange/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pokemon-tcg.exchange/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pokemon-tcg.exchange/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pokemon-tcg.exchange/it/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pokemon-tcg.exchange/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pokemon-tcg.exchange/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pokemon-tcg.exchange/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://pokemon-tcg.exchange/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pokemon-tcg.exchange/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pokemon-tcg.exchange/"/>
+  </url>
+  <url>
+    <loc>https://pokemon-tcg.exchange/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pokemon-tcg.exchange/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pokemon-tcg.exchange/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pokemon-tcg.exchange/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pokemon-tcg.exchange/it/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pokemon-tcg.exchange/de/"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pokemon-tcg.exchange/pt/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pokemon-tcg.exchange/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://pokemon-tcg.exchange/ko/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pokemon-tcg.exchange/zh/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pokemon-tcg.exchange/"/>
   </url>
   <url>
@@ -119,6 +204,11 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://pokemon-tcg.exchange/es/help"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pokemon-tcg.exchange/fr/help"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://pokemon-tcg.exchange/it/help"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pokemon-tcg.exchange/de/help"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pokemon-tcg.exchange/pt/help"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pokemon-tcg.exchange/ja/help"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://pokemon-tcg.exchange/ko/help"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pokemon-tcg.exchange/zh/help"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pokemon-tcg.exchange/help"/>
   </url>
   <url>
@@ -127,6 +217,11 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://pokemon-tcg.exchange/es/help"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pokemon-tcg.exchange/fr/help"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://pokemon-tcg.exchange/it/help"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pokemon-tcg.exchange/de/help"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pokemon-tcg.exchange/pt/help"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pokemon-tcg.exchange/ja/help"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://pokemon-tcg.exchange/ko/help"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pokemon-tcg.exchange/zh/help"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pokemon-tcg.exchange/help"/>
   </url>
   <url>
@@ -135,6 +230,11 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://pokemon-tcg.exchange/es/help"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pokemon-tcg.exchange/fr/help"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://pokemon-tcg.exchange/it/help"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pokemon-tcg.exchange/de/help"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pokemon-tcg.exchange/pt/help"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pokemon-tcg.exchange/ja/help"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://pokemon-tcg.exchange/ko/help"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pokemon-tcg.exchange/zh/help"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pokemon-tcg.exchange/help"/>
   </url>
   <url>
@@ -143,6 +243,76 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://pokemon-tcg.exchange/es/help"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://pokemon-tcg.exchange/fr/help"/>
     <xhtml:link rel="alternate" hreflang="it" href="https://pokemon-tcg.exchange/it/help"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pokemon-tcg.exchange/de/help"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pokemon-tcg.exchange/pt/help"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pokemon-tcg.exchange/ja/help"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://pokemon-tcg.exchange/ko/help"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pokemon-tcg.exchange/zh/help"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pokemon-tcg.exchange/help"/>
+  </url>
+  <url>
+    <loc>https://pokemon-tcg.exchange/de/help</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pokemon-tcg.exchange/help"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pokemon-tcg.exchange/es/help"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pokemon-tcg.exchange/fr/help"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pokemon-tcg.exchange/it/help"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pokemon-tcg.exchange/de/help"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pokemon-tcg.exchange/pt/help"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pokemon-tcg.exchange/ja/help"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://pokemon-tcg.exchange/ko/help"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pokemon-tcg.exchange/zh/help"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pokemon-tcg.exchange/help"/>
+  </url>
+  <url>
+    <loc>https://pokemon-tcg.exchange/pt/help</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pokemon-tcg.exchange/help"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pokemon-tcg.exchange/es/help"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pokemon-tcg.exchange/fr/help"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pokemon-tcg.exchange/it/help"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pokemon-tcg.exchange/de/help"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pokemon-tcg.exchange/pt/help"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pokemon-tcg.exchange/ja/help"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://pokemon-tcg.exchange/ko/help"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pokemon-tcg.exchange/zh/help"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pokemon-tcg.exchange/help"/>
+  </url>
+  <url>
+    <loc>https://pokemon-tcg.exchange/ja/help</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pokemon-tcg.exchange/help"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pokemon-tcg.exchange/es/help"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pokemon-tcg.exchange/fr/help"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pokemon-tcg.exchange/it/help"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pokemon-tcg.exchange/de/help"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pokemon-tcg.exchange/pt/help"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pokemon-tcg.exchange/ja/help"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://pokemon-tcg.exchange/ko/help"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pokemon-tcg.exchange/zh/help"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pokemon-tcg.exchange/help"/>
+  </url>
+  <url>
+    <loc>https://pokemon-tcg.exchange/ko/help</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pokemon-tcg.exchange/help"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pokemon-tcg.exchange/es/help"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pokemon-tcg.exchange/fr/help"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pokemon-tcg.exchange/it/help"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pokemon-tcg.exchange/de/help"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pokemon-tcg.exchange/pt/help"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pokemon-tcg.exchange/ja/help"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://pokemon-tcg.exchange/ko/help"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pokemon-tcg.exchange/zh/help"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://pokemon-tcg.exchange/help"/>
+  </url>
+  <url>
+    <loc>https://pokemon-tcg.exchange/zh/help</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://pokemon-tcg.exchange/help"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://pokemon-tcg.exchange/es/help"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://pokemon-tcg.exchange/fr/help"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://pokemon-tcg.exchange/it/help"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://pokemon-tcg.exchange/de/help"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://pokemon-tcg.exchange/pt/help"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://pokemon-tcg.exchange/ja/help"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://pokemon-tcg.exchange/ko/help"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://pokemon-tcg.exchange/zh/help"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://pokemon-tcg.exchange/help"/>
   </url>
 </urlset>
