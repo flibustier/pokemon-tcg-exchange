@@ -81,6 +81,7 @@
   "settings.title": "Ajustes",
   "settings.icon": "Icono de perfil",
   "settings.selectedIcon": "Icono elegido",
+  "settings.chooseIcon": "Elige tu icono",
   "settings.friendId": "ID de amigo",
   "settings.email": "Correo",
   "settings.emailPending": "aún sin confirmar",

@@ -6,6 +6,7 @@ import PlainButton from '@/components/atoms/PlainButton.vue'
 import RichText from '@/components/atoms/RichText'
 import RarityImage from '@/components/atoms/RarityImage.vue'
 import ToggleSwitch from '@/components/atoms/ToggleSwitch.vue'
+import AvatarPickerModal from '@/components/modals/AvatarPickerModal.vue'
 import BaseModal from '@/components/modals/BaseModal.vue'
 
 import { getUserInfo, setLogOut, setUserInfo, userInfo, type RarityRule } from '@/services/store'
@@ -74,11 +75,6 @@ watch(
 
 const selectedIconUrl = computed(() => `/images/avatars/${user.icon || '000'}.png`)
 
-const selectIcon = (iconNumber: number) => {
-  user.icon = String(iconNumber).padStart(3, '0')
-  showIconList.value = false
-}
-
 const configureBeta = () => {
   router.push({ name: 'beta' })
 }
@@ -133,21 +129,28 @@ const confirmDeletion = async () => {
 
     <div class="form-group">
       <label for="icon" class="form-label label-center">{{ t('settings.icon') }}</label>
-      <div
+      <button
+        type="button"
+        id="icon"
         class="selected-icon"
         :class="{ invalid: !user.icon }"
-        @click="showIconList = !showIconList"
+        :title="t('settings.chooseIcon')"
+        aria-haspopup="dialog"
+        @click="showIconList = true"
       >
-        <img :src="selectedIconUrl" :alt="t('settings.selectedIcon')" id="icon" />
-      </div>
-      <div v-if="showIconList" class="icon-list">
-        <div v-for="n in MAX_AVATAR_NUMBER" :key="n" class="icon-item" @click="selectIcon(n)">
-          <img
-            :src="`/images/avatars/${String(n).padStart(3, '0')}.png`"
-            :alt="t('settings.icon')"
+        <img :src="selectedIconUrl" :alt="t('settings.selectedIcon')" />
+        <svg class="edit-badge" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zm17.71-10.21a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"
           />
-        </div>
-      </div>
+        </svg>
+      </button>
+      <AvatarPickerModal
+        v-model="showIconList"
+        v-model:icon="user.icon"
+        :count="MAX_AVATAR_NUMBER"
+      />
     </div>
 
     <div class="form-group">
@@ -356,46 +359,42 @@ h2,
 }
 
 .selected-icon {
+  position: relative;
   width: 90px;
   height: 90px;
   display: flex;
   justify-content: center;
   align-items: center;
+  padding: 0;
   cursor: pointer;
   margin: 0 auto;
   border: 1px solid var(--primary-color);
   border-radius: 100%;
+  background: none;
+  transition: transform 0.15s ease;
+}
+
+.selected-icon:hover {
+  transform: scale(1.04);
 }
 
 .selected-icon img {
   max-width: 100%;
   max-height: 100%;
+  border-radius: 100%;
 }
 
-.icon-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-top: 10px;
+/* Tells the avatar can be changed */
+.edit-badge {
   position: absolute;
-  width: 340px;
-  z-index: 100;
-  background-color: var(--color-background-glass);
-  padding: 1rem;
-  border-radius: 25px;
-  border: 1px solid var(--primary-color);
-  transform: translateX(-60px);
-}
-
-.icon-item {
-  width: 50px;
-  height: 50px;
-  cursor: pointer;
-}
-
-.icon-item img {
-  max-width: 100%;
-  max-height: 100%;
+  right: -2px;
+  bottom: -2px;
+  box-sizing: content-box;
+  padding: 5px;
+  border: 2px solid var(--color-surface);
+  border-radius: 100%;
+  background: var(--primary-color);
+  color: var(--on-accent);
 }
 
 .danger-zone {

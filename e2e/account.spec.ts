@@ -272,3 +272,42 @@ test.describe('account deletion', () => {
     expect(await page.evaluate(() => localStorage.getItem('token'))).not.toBeNull()
   })
 })
+
+test.describe('avatar', () => {
+  test('is picked in a window that closes by itself, then saved with the settings', async ({
+    page,
+  }) => {
+    await signIn(page, 'verified')
+    const calls = await mockApi(page, {
+      'GET /user/session': json(session('verified')),
+      'PUT /user/': text('updated'),
+    })
+    await page.goto('/account/settings')
+
+    const picker = page.getByRole('dialog', { name: 'Choose your icon' })
+    await page.getByLabel('Profile Icon', { exact: true }).click()
+    await expect(picker).toBeVisible()
+    // The session says '1', the server's old form of '001'
+    const avatar = (n: number) =>
+      picker.getByRole('button', { name: `Profile Icon ${n}`, exact: true })
+    await expect(avatar(1)).toHaveAttribute('aria-pressed', 'true')
+    await avatar(144).click()
+    await expect(picker).toBeHidden()
+    await expect(page.locator('#icon img')).toHaveAttribute('src', '/images/avatars/144.png')
+
+    // Escape and the backdrop close it too, without changing it
+    await page.getByLabel('Profile Icon', { exact: true }).click()
+    await expect(avatar(144)).toHaveAttribute('aria-pressed', 'true')
+    await page.keyboard.press('Escape')
+    await expect(picker).toBeHidden()
+    await page.getByLabel('Profile Icon', { exact: true }).click()
+    await expect(picker).toBeVisible()
+    await page.mouse.click(5, 5)
+    await expect(picker).toBeHidden()
+
+    await page.getByRole('button', { name: 'Save' }).click()
+    await expect
+      .poll(() => calls.find(({ key }) => key === 'PUT /user/')?.body)
+      .toMatchObject({ icon: '144' })
+  })
+})
