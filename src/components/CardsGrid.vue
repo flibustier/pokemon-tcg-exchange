@@ -42,9 +42,7 @@ const filters = ref({
   cardName: undefined as string | undefined,
 })
 
-const sets = allSets
-  .filter(({ code }) => !code.startsWith('PROMO'))
-  .sort((a, b) => (a.code < b.code ? 1 : -1))
+const sets = allSets.filter(({ code }) => !code.startsWith('PROMO'))
 
 // Computed once: the cards of each set, whether they can be traded
 const cardsBySet: Record<string, Card[]> = Object.fromEntries(sets.map(({ code }) => [code, []]))

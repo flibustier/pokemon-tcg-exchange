@@ -5,8 +5,18 @@ import rarities from 'pokemon-tcg-pocket-database/dist/rarities.json' with { typ
 const isProduction = import.meta.env.PROD
 const CDN_URL = isProduction ? 'https://cdn.pokemon-tcg.exchange' : ''
 
+const cardCountBySet = new Map<string, number>()
+for (const card of allCards) cardCountBySet.set(card.set, (cardCountBySet.get(card.set) ?? 0) + 1)
+
+// The latest first. A special set out the same day as a main one comes after it (C1, then SP1):
+// the bigger set first.
 export const allSets = Object.values(sets)
   .flat()
+  .sort(
+    (a, b) =>
+      b.releaseDate.localeCompare(a.releaseDate) ||
+      (cardCountBySet.get(b.code) ?? 0) - (cardCountBySet.get(a.code) ?? 0),
+  )
   .map((set) => ({
     ...set,
     code: set.code.toUpperCase(),

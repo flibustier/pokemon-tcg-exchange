@@ -11,7 +11,6 @@ export const isTradeable = (card: Card) =>
 export const sets = allSets
   .filter(({ code }) => !code.startsWith('PROMO'))
   .map((set) => ({ ...set, cards: cards.filter((card) => card.set === set.code) }))
-  .sort((a, b) => b.releaseDate.localeCompare(a.releaseDate) || b.cards.length - a.cards.length)
 
 // The address of the page of a set, in English like the page: /sets/dual-fusion
 export const slugOf = ({ name }: { name: { en: string } }) =>

@@ -92,7 +92,7 @@ test.describe('jokers', () => {
     await expect(card(page, 'A1', 3).locator('.joker-badge')).toHaveCount(0)
 
     // The bar for every set sits above the header. Each set shows its divider, the first one
-    // too, even SP1 which has no ◆ card, so the bar does not read as its own.
+    // too, so the bar does not read as its own. SP1 has no ◆ card, so no joker.
     const bottomOfBar = await page
       .locator('.all-sets-jokers')
       .evaluate((bar) => bar.getBoundingClientRect().bottom)
@@ -100,32 +100,32 @@ test.describe('jokers', () => {
       .locator('.set-header')
       .evaluate((header) => header.getBoundingClientRect().top)
     expect(bottomOfBar).toBeLessThanOrEqual(topOfHeader)
-    await expect(page.locator('#SP1 .set-divider')).toBeVisible()
+    await expect(page.locator('#C2 .set-divider')).toBeVisible()
     await expect(page.locator('#SP1 .set-jokers')).toHaveCount(0)
     await expect(page.locator('#C1 .set-jokers button')).toHaveCount(4)
   })
 
-  // C1 is the first set with ◆ cards, right under the header. A set further down needs a long
+  // C2 is the first set, right under the header. A set further down needs a long
   // scroll, and Firefox may drop a click sent right after it, probably while the cards drawn by
   // the scroll still move the page: it works after a pause of a second.
   test('turns the joker of a set on, then leaves a card out', async ({ page }) => {
     const saves = await openOffers(page)
 
-    await page.locator('#C1 .set-jokers [data-rarity="C"]').click()
+    await page.locator('#C2 .set-jokers [data-rarity="C"]').click()
     await expect.poll(() => saves.length).toBe(1)
     expect(saves[0]).toEqual({
       path: '/user/jokers',
-      body: { sets: ['C1'], rarity: 'C', enabled: true },
+      body: { sets: ['C2'], rarity: 'C', enabled: true },
     })
-    await expect(card(page, 'C1', 1).locator('.joker-badge')).toHaveText('🃏 Joker')
+    await expect(card(page, 'C2', 1).locator('.joker-badge')).toHaveText('🃏 Joker')
 
-    await card(page, 'C1', 1).locator('.card-image').click()
+    await card(page, 'C2', 1).locator('.card-image').click()
     await expect.poll(() => saves.length).toBe(2)
     expect(saves[1]).toEqual({
       path: '/user/jokers/exclusions',
-      body: { id: 'C1-1', excluded: true },
+      body: { id: 'C2-1', excluded: true },
     })
-    await expect(card(page, 'C1', 1).locator('.joker-badge')).toHaveText('Left out')
+    await expect(card(page, 'C2', 1).locator('.joker-badge')).toHaveText('Left out')
   })
 
   test('turns a rarity on in every set with one request', async ({ page }) => {
@@ -160,7 +160,7 @@ test.describe('jokers', () => {
     await expect(page.locator('.set-divider').first()).toBeAttached()
     await expect(page.locator('.set-jokers, .all-sets-jokers, .joker-badge')).toHaveCount(0)
     // The header shows the first set's logo, its divider stays hidden as before
-    await expect(page.locator('#SP1 .set-divider')).toBeHidden()
+    await expect(page.locator('#C2 .set-divider')).toBeHidden()
 
     // A server older than the jokers
     const olderSession: Record<string, unknown> = { ...session }
