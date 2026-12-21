@@ -2,7 +2,7 @@ import { ref, watch } from 'vue'
 
 import type { Discussion, Message, Proposal } from '@/types'
 
-import { debounce } from './utils'
+import { cleanCount, debounce } from './utils'
 import { cardsById } from './cards'
 import { locale } from './i18n'
 import {
@@ -222,7 +222,7 @@ type CardChange = { list: 'wanted' | 'giving'; id: string; count: number }
 const cardChanges = (list: CardChange['list'], saved: Counts, current: Counts): CardChange[] => {
   const ids = new Set([...Object.keys(saved), ...Object.keys(current)])
   return [...ids]
-    .map((id) => ({ list, id, count: Math.max(current[id] || 0, 0) }))
+    .map((id) => ({ list, id, count: cleanCount(current[id]) }))
     .filter(({ id, count }) => count !== (saved[id] || 0))
 }
 
@@ -363,40 +363,26 @@ export const debouncedUpdateUser = debounce(() => {
   saveCards()
 }, 1000)
 
-export const updateUser = async () => {
+// Throws what the server answers when it refuses, for the page to show
+export const updateUser = async (info = getUserInfo()) => {
   if (!isLogged()) return
 
   const wanted = getWantedCardsAsArray.value
   const giving = getGivingCardsAsArray.value
 
-  try {
-    const result = await useAPI(
-      '/user/',
-      'PUT',
-      {
-        ...getUserInfo(),
-        wanted,
-        giving,
-      },
-      false,
-    )
+  const result = await useAPI('/user/', 'PUT', { ...info, wanted, giving }, false)
 
-    if (result !== 'updated') {
-      throw result
-    }
-
-    rememberSavedCards(
-      Object.fromEntries(wanted.map(({ id, count }) => [id, count])),
-      Object.fromEntries(giving.map(({ id, count }) => [id, count])),
-    )
-    saveFailed.value = false
-
-    return true
-  } catch (error) {
-    saveFailed.value = true
-
-    throw error
+  if (result !== 'updated') {
+    throw result
   }
+
+  rememberSavedCards(
+    Object.fromEntries(wanted.map(({ id, count }) => [id, count])),
+    Object.fromEntries(giving.map(({ id, count }) => [id, count])),
+  )
+  saveFailed.value = false
+
+  return true
 }
 
 export const getProposals = (id?: string): Promise<Proposal[]> =>

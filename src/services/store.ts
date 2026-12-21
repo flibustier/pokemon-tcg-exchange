@@ -5,7 +5,7 @@ import type { Discussion } from '@/types'
 import { debouncedUpdateUser } from './api'
 import { cardsById } from './cards'
 import { forgetSignInLink } from './signInLink'
-import { isEqual } from './utils'
+import { cleanCount, isEqual } from './utils'
 
 const storage = localStorage
 
@@ -17,6 +17,7 @@ enum ObjectName {
   User = 'user',
   Jokers = 'jokers',
   JokerExclusions = 'joker_exclusions',
+  Drafts = 'draft_messages',
 }
 
 const sessionStorage = reactive({
@@ -32,6 +33,17 @@ export const discussions = computed(() => sessionStorage.discussions)
 export const storeDiscussions = (discussions: Discussion[]) => {
   sessionStorage.discussions = discussions
 }
+
+// The messages not sent yet, by friend ID: each conversation keeps its own, so that one written to a
+// player is never sent to another
+export const drafts = ref<Record<string, string>>(
+  JSON.parse(storage.getItem(ObjectName.Drafts) || '{}'),
+)
+watch(drafts, (newDrafts) => storage.setItem(ObjectName.Drafts, JSON.stringify(newDrafts)), {
+  deep: true,
+})
+// The only draft kept before, which did not say for whom it was
+storage.removeItem('draft_message')
 
 export const getClientID = () => {
   let clientID = storage.getItem(ObjectName.ClientID)
@@ -84,12 +96,16 @@ export const setUserInfo = (user: User) => {
   storage.setItem(ObjectName.User, JSON.stringify(userInfo.value))
 }
 
-export const getWantedCards = () => {
-  return JSON.parse(storage.getItem(ObjectName.WantedCards) || '{}')
-}
-export const getGivingCards = () => {
-  return JSON.parse(storage.getItem(ObjectName.GivingCards) || '{}')
-}
+// A visitor may have kept a count typed before the field refused 2.5 or -3
+const readCounts = (name: ObjectName): Record<string, number> =>
+  Object.fromEntries(
+    Object.entries(JSON.parse(storage.getItem(name) || '{}')).map(([id, count]) => [
+      id,
+      cleanCount(count),
+    ]),
+  )
+export const getWantedCards = () => readCounts(ObjectName.WantedCards)
+export const getGivingCards = () => readCounts(ObjectName.GivingCards)
 
 export const wantedCardsCountById = ref<Record<string, number>>(getWantedCards())
 export const givingCardsCountById = ref<Record<string, number>>(getGivingCards())
@@ -279,6 +295,7 @@ export const setLogOut = () => {
   storage.removeItem(ObjectName.Jokers)
   storage.removeItem(ObjectName.JokerExclusions)
   storage.removeItem(ObjectName.User)
+  storage.removeItem(ObjectName.Drafts)
 }
 
 export const getBasicAuth = (): string => {

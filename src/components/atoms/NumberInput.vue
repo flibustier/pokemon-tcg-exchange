@@ -1,13 +1,30 @@
 <script setup lang="ts">
 import { t } from '@/services/i18n'
+import { cleanCount, MAX_COUNT } from '@/services/utils'
 
 const model = defineModel<number>()
 
 const increase = () => {
-  model.value = (model.value || 0) + 1
+  model.value = cleanCount((model.value || 0) + 1)
 }
 const decrease = () => {
-  model.value = (model.value || 0) - 1
+  model.value = cleanCount((model.value || 0) - 1)
+}
+
+// The server refuses 2.5, -3 or 300, and the cards changed after it would wait behind it: the model
+// only ever gets a count the server takes.
+const type = (event: Event) => {
+  const input = event.target as HTMLInputElement
+  // Half typed, like "-" or "2.": the browser gives no value yet
+  if (input.validity.badInput) return
+  model.value = cleanCount(input.value)
+}
+
+// Leaving the field shows the count kept, when it is not what was typed
+const showKept = (event: Event) => {
+  const input = event.target as HTMLInputElement
+  const kept = model.value === undefined ? '' : String(model.value)
+  if (input.value !== kept || input.validity.badInput) input.value = kept
 }
 </script>
 
@@ -24,17 +41,23 @@ const decrease = () => {
         type="button"
         :aria-label="t('card.increase')"
         class="plus-button"
+        :disabled="(model || 0) >= MAX_COUNT"
         @click="increase"
       />
     </div>
 
     <input
-      v-model="model"
+      :value="model"
       type="number"
+      inputmode="numeric"
       :aria-label="t('card.count')"
       autocomplete="off"
       step="1"
       min="0"
+      :max="MAX_COUNT"
+      @input="type"
+      @change="showKept"
+      @blur="showKept"
     />
   </div>
 </template>
