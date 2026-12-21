@@ -49,7 +49,7 @@ const imgProps = computed(() => {
 </script>
 
 <template>
-  <span :title="rarity.label || ''" style="display: flex">
+  <span :title="rarityName(props.rarity)" style="display: flex">
     <img v-bind="imgProps" v-for="i in count" :key="i" />
   </span>
 </template>

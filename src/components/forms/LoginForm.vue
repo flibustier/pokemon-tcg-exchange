@@ -140,6 +140,7 @@ onMounted(async () => {
       >
       <input
         type="email"
+        autocomplete="username"
         id="email"
         class="email-input"
         :placeholder="t('login.emailPlaceholder')"
@@ -156,6 +157,8 @@ onMounted(async () => {
         v-model="form.password"
         required
         type="password"
+        :minlength="props.withoutId ? undefined : 8"
+        :autocomplete="props.withoutId ? 'current-password' : 'new-password'"
         id="password"
         class="password-input"
         :placeholder="t('login.passwordPlaceholder')"
@@ -231,9 +234,10 @@ onMounted(async () => {
   color: var(--color-text-subtle);
 }
 
-/* Invalid state styling */
-.friend-id:invalid,
-.email-input:invalid {
+/* Once the player has typed something, not in an empty form */
+.friend-id:user-invalid,
+.email-input:user-invalid,
+.password-input:user-invalid {
   border-color: var(--color-danger);
 }
 

@@ -132,6 +132,15 @@ watch(
   { immediate: true },
 )
 
+// The whole name only: "Mewtwo" does not name Mew, nor "Mega-Charizard" Charizard
+const namesCard = (text: string, name: string) => {
+  const isPartOfWord = (letter = '') => /[\p{L}\p{N}-]/u.test(letter)
+  for (let at = text.indexOf(name); at !== -1; at = text.indexOf(name, at + 1)) {
+    if (!isPartOfWord(text[at - 1]) && !isPartOfWord(text[at + name.length])) return true
+  }
+  return false
+}
+
 const findCardsInMessage = (message: string) => {
   // search by ID
   const cardIDRegex = /([a-zA-Z][0-9][abAB]?\-[0-9]{1,3})/g
@@ -146,17 +155,15 @@ const findCardsInMessage = (message: string) => {
     }
   }
 
-  // search by name
-  message.split(' ').forEach((word) => {
-    const found = proposalsCards.value.filter((card) =>
-      [cardName(card), card.name].some((name) => searchable(name) === searchable(word)),
-    )
-    if (found.length > 0) {
-      cardRefs.push(...found)
-    }
-  })
+  // search by name, whatever is around it: "Beedrill?", "(Raichu)"
+  const text = searchable(message)
+  cardRefs.push(
+    ...proposalsCards.value.filter((card) =>
+      [cardName(card), card.name].some((name) => namesCard(text, searchable(name))),
+    ),
+  )
 
-  return cardRefs
+  return [...new Set(cardRefs)]
 }
 const enhancedMessages = computed(() => {
   return messages.value.map((message, index) => {

@@ -25,17 +25,17 @@ const activeStep = ref(1)
 <template>
   <main>
     <div class="aside" :class="{ 'hidden-sm': activeStep === 3 }">
-      <div class="step-container">
+      <div class="step-container" :class="{ 'other-step': activeStep !== 1 }">
         <div class="step-number" :class="{ active: activeStep === 1 }">1</div>
         <span class="step-text">{{ t('home.step1') }}</span>
         <span v-if="activeStep > 1">✅</span>
       </div>
-      <div class="step-container">
+      <div class="step-container" :class="{ 'other-step': activeStep !== 2 }">
         <div class="step-number" :class="{ active: activeStep === 2 }">2</div>
         <span class="step-text">{{ t('home.step2') }}</span>
         <span v-if="activeStep > 2">✅</span>
       </div>
-      <div class="step-container">
+      <div class="step-container" :class="{ 'other-step': activeStep !== 3 }">
         <div class="step-number" :class="{ active: activeStep === 3 }">3</div>
         <span class="step-text">{{ t('home.step3') }}</span>
       </div>
@@ -158,18 +158,38 @@ main {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 1rem;
-    padding: 1rem;
+    gap: 0.5rem;
+    padding: 0.6rem 1rem;
     width: 100%;
     min-width: 100%;
     background-color: var(--color-background);
+    border-top: 1px solid var(--color-border);
+
+    /* The cards need the room: the step under way, and its buttons side by side */
+    .other-step {
+      display: none;
+    }
+
+    .step-text {
+      font-size: 16px;
+    }
+
+    .buttons {
+      flex-direction: row-reverse;
+      gap: 0.75rem;
+
+      > * {
+        flex: 1;
+        padding-inline: 0.5rem;
+      }
+    }
 
     #prices {
       display: none;
     }
   }
   #cards-grid {
-    margin-bottom: 180px;
+    margin-bottom: 110px;
   }
   .hidden-xl {
     display: block;

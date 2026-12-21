@@ -120,6 +120,8 @@ const proposalsByRarityAndFriendId = computed(() => {
   }, [])
 })
 
+const hasResults = computed(() => proposalsByRarityAndFriendId.value.length > 0)
+
 // How many copies I offer, or the joker that gives it
 const countGivenCard = (card: Card) =>
   givingCardsCountById.value[card.id] || (isCoveredByJoker(card) ? '🃏' : 0)
@@ -167,14 +169,15 @@ onMounted(fetchProposals)
 </script>
 
 <template>
-  <CenteredLayout>
+  <!-- From the top with proposals: in the middle, the filters would move with the number of results -->
+  <CenteredLayout :class="{ 'from-top': data.length > 0 }">
     <h2 v-if="loading">{{ t('proposals.loading') }}</h2>
     <template v-else-if="error">
       <h2 style="margin-bottom: 2rem">{{ error }}</h2>
       <PlainButton @click="reload">{{ t('proposals.refresh') }}</PlainButton>
     </template>
     <template v-else-if="data.length > 0">
-      <h2>{{ t('proposals.match') }}</h2>
+      <h2 v-if="hasResults">{{ t('proposals.match') }}</h2>
       <CardsFilters
         v-model="filters"
         :cards="cardsForFilters"
@@ -182,7 +185,10 @@ onMounted(fetchProposals)
         :pseudonyms="pseudonyms"
       />
 
-      <div class="list">
+      <p v-if="!hasResults" class="no-results" role="status">
+        <RichText text="sets.noResults" />
+      </p>
+      <div v-else class="list">
         <div
           class="exchange-tile"
           v-for="(group, index) in proposalsByRarityAndFriendId"
@@ -225,6 +231,16 @@ onMounted(fetchProposals)
 </template>
 
 <style scoped>
+.centered-layout.from-top {
+  justify-content: flex-start;
+}
+
+.no-results {
+  margin-top: 2rem;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
 .clickable:hover {
   cursor: pointer;
 }
@@ -250,13 +266,14 @@ h2 {
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 42px 32px 7px;
+  padding: 0 32px;
   background: linear-gradient(to bottom, var(--color-green-soft), var(--color-green-soft-hover));
   border-radius: 16px;
   box-shadow:
     0 1px 3px var(--shadow-color),
     0 0 0 1px var(--ring-color);
-  max-width: 600px;
+  /* Three cards or so, the others scroll */
+  max-width: min(464px, 100%);
   min-width: 270px;
   margin-bottom: 1rem;
 }
@@ -265,8 +282,8 @@ h2 {
   display: flex;
   align-items: center;
   gap: 1rem;
-  max-width: 400px;
-  overflow-x: scroll;
+  max-width: 100%;
+  overflow-x: auto;
 }
 
 .card-container {
@@ -309,9 +326,8 @@ h2 {
 }
 
 .tile-footer {
-  position: absolute;
-  top: 500px;
-  transform: none;
+  /* Half out of the tile, like the badge of the player */
+  margin-bottom: -16px;
 
   display: flex;
   justify-content: space-evenly;
@@ -331,9 +347,8 @@ h2 {
 }
 
 .tile-title {
-  position: absolute;
-  top: -18px;
-  transform: none;
+  /* Over the edge of the tile, never over the names of the cards */
+  margin: -18px 0 0.75rem;
 }
 
 .trade-token {

@@ -7,11 +7,14 @@ defineProps<{
   sets: { code: string; name: SetNames; imagePath: string }[]
 }>()
 
+const emit = defineEmits<{ select: [code: string] }>()
+
 const isVisible = defineModel<boolean>()
 const route = useRoute()
 
-const selectSet = () => {
+const selectSet = (code: string) => {
   isVisible.value = false
+  emit('select', code)
 }
 </script>
 
@@ -24,7 +27,7 @@ const selectSet = () => {
         :href="'#' + set.code"
         class="set-item"
         :class="{ active: route.hash === '#' + set.code }"
-        @click="selectSet"
+        @click="selectSet(set.code)"
         :title="setName(set)"
       >
         <img :src="setLogo(set)" :alt="setName(set)" class="set-image" loading="lazy" />
