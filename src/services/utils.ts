@@ -61,6 +61,16 @@ export const formatDate = (date: string) => {
   }
 }
 
+// The server keeps a count in one byte, and refuses anything else than a whole number
+export const MAX_COUNT = 255
+export const cleanCount = (count: unknown) =>
+  Math.min(Math.max(Math.trunc(Number(count)) || 0, 0), MAX_COUNT)
+
+// The 16 digits of a friend ID, typed or pasted: with the dashes shown in the game and here, or in
+// the full-width digits of a Japanese keyboard
+export const parseFriendID = (text: string) =>
+  text.normalize('NFKC').replace(/\D/g, '').slice(0, 16)
+
 export const formatFriendID = (friendID: string) =>
   friendID.replace(/(\d{4})(\d{4})(\d{4})(\d{4})/, '$1-$2-$3-$4')
 

@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { onUnmounted, watch } from 'vue'
+
 import { t } from '@/services/i18n'
 
 defineProps({
@@ -13,11 +15,25 @@ const isVisible = defineModel<boolean>()
 const closeModal = () => {
   isVisible.value = false
 }
+
+const closeOnEscape = (event: KeyboardEvent) => {
+  if (event.key === 'Escape') closeModal()
+}
+// A page has one closed modal per card: only the open one listens
+watch(
+  isVisible,
+  (visible) => {
+    if (visible) window.addEventListener('keydown', closeOnEscape)
+    else window.removeEventListener('keydown', closeOnEscape)
+  },
+  { immediate: true },
+)
+onUnmounted(() => window.removeEventListener('keydown', closeOnEscape))
 </script>
 
 <template>
   <div class="modal" v-if="isVisible" @click="closeModal">
-    <div class="modal-content" @click.stop="">
+    <div class="modal-content" role="dialog" aria-modal="true" :aria-label="title" @click.stop="">
       <div class="modal-header">
         <h2>{{ title }}</h2>
         <button class="close" @click="closeModal" :title="t('modal.close')" />

@@ -11,6 +11,7 @@ import {
 } from '@/services/store'
 import { cardName, t } from '@/services/i18n'
 import type { Card } from '@/services/cards'
+import { cleanCount } from '@/services/utils'
 
 import NumberInput from './atoms/NumberInput.vue'
 
@@ -64,7 +65,7 @@ const title = computed(() => {
 
 const increase = () => {
   if (!isWanted.value && !props.restricted) {
-    counts.value[props.card.id] = (counts.value[props.card.id] || 0) + 1
+    counts.value[props.card.id] = cleanCount((counts.value[props.card.id] || 0) + 1)
   }
 }
 

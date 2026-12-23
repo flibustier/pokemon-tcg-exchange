@@ -7,7 +7,7 @@ import type { Message } from '@/types'
 import { formatDate } from '@/services/utils'
 import { cards, type Card } from '@/services/cards'
 import { cardName, searchable, serverText, t } from '@/services/i18n'
-import { discussions, isEmailPending } from '@/services/store'
+import { discussions, drafts, isEmailPending } from '@/services/store'
 import { getMessages, getProposals, postMessage, refreshDiscussions } from '@/services/api'
 
 import RichText from '@/components/atoms/RichText'
@@ -24,9 +24,16 @@ const discussionID = computed(() =>
 )
 
 const messages = ref([] as Message[])
-const composedMessage = ref('')
 const isSending = ref(false)
 const showMobileDiscussions = ref(false)
+
+const composedMessage = computed({
+  get: () => drafts.value[discussionID.value ?? ''] ?? '',
+  set: (message) => {
+    if (message) drafts.value[discussionID.value ?? ''] = message
+    else delete drafts.value[discussionID.value ?? '']
+  },
+})
 
 const currentDiscussion = computed(() => {
   return discussions.value.find((discussion) => discussion.friend_id === discussionID.value)
@@ -46,15 +53,18 @@ const sendMessage = async () => {
   if (isSending.value || composedMessage.value.length < 1) return
 
   isSending.value = true
+  // The player may open another conversation before the server answers
+  const to = discussionID.value as string
+  const message = composedMessage.value
   try {
-    const response = await postMessage(discussionID.value as string, composedMessage.value)
+    const response = await postMessage(to, message)
     if (response === 'created') {
-      composedMessage.value = ''
+      if (drafts.value[to] === message) delete drafts.value[to]
       await refresh()
-    } else {
+    } else if (discussionID.value === to) {
       messages.value.push({
         from: 'error',
-        to: discussionID.value as string,
+        to,
         message: serverText(response),
         sent: new Date().toISOString(),
         read: null,
@@ -68,7 +78,11 @@ const sendMessage = async () => {
 const refresh = async () => {
   if (discussionID.value) {
     const oldLength = messages.value.length
-    messages.value = (await getMessages(discussionID.value as string)).reverse()
+    const from = discussionID.value
+    const received = await getMessages(from)
+    // Another conversation was opened in the meantime
+    if (discussionID.value !== from) return
+    messages.value = received.reverse()
     const newLength = messages.value.length
 
     /* disable beta access temporarily (import getUserInfo from the store again to restore it)
@@ -118,6 +132,15 @@ watch(
   { immediate: true },
 )
 
+// The whole name only: "Mewtwo" does not name Mew, nor "Mega-Charizard" Charizard
+const namesCard = (text: string, name: string) => {
+  const isPartOfWord = (letter = '') => /[\p{L}\p{N}-]/u.test(letter)
+  for (let at = text.indexOf(name); at !== -1; at = text.indexOf(name, at + 1)) {
+    if (!isPartOfWord(text[at - 1]) && !isPartOfWord(text[at + name.length])) return true
+  }
+  return false
+}
+
 const findCardsInMessage = (message: string) => {
   // search by ID
   const cardIDRegex = /([a-zA-Z][0-9][abAB]?\-[0-9]{1,3})/g
@@ -132,17 +155,15 @@ const findCardsInMessage = (message: string) => {
     }
   }
 
-  // search by name
-  message.split(' ').forEach((word) => {
-    const found = proposalsCards.value.filter((card) =>
-      [cardName(card), card.name].some((name) => searchable(name) === searchable(word)),
-    )
-    if (found.length > 0) {
-      cardRefs.push(...found)
-    }
-  })
+  // search by name, whatever is around it: "Beedrill?", "(Raichu)"
+  const text = searchable(message)
+  cardRefs.push(
+    ...proposalsCards.value.filter((card) =>
+      [cardName(card), card.name].some((name) => namesCard(text, searchable(name))),
+    ),
+  )
 
-  return cardRefs
+  return [...new Set(cardRefs)]
 }
 const enhancedMessages = computed(() => {
   return messages.value.map((message, index) => {
@@ -172,14 +193,8 @@ onMounted(async () => {
   refresh()
   // 10 seconds = 10 * 1000 ms
   refreshInterval = window.setInterval(refresh, 10 * 1000)
-
-  composedMessage.value = localStorage.getItem('draft_message') || ''
-  localStorage.removeItem('draft_message')
 })
 onUnmounted(() => {
-  if (composedMessage.value.length > 0) {
-    localStorage.setItem('draft_message', composedMessage.value)
-  }
   clearInterval(refreshInterval)
 })
 </script>
@@ -333,6 +348,7 @@ onUnmounted(() => {
           type="text"
           :placeholder="t('messages.placeholder')"
           v-model="composedMessage"
+          maxlength="1000"
           @keypress.enter="sendMessage"
         />
         <button

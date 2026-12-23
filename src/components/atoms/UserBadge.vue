@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onUnmounted, ref } from 'vue'
 
 import FriendQRModal from '@/components/modals/FriendQRModal.vue'
 import { t } from '@/services/i18n'
@@ -19,8 +19,20 @@ const formattedFriendID = computed(() => formatFriendID(friendID))
 
 const isQRVisible = ref(false)
 
-const copyToClipboard = (text: string) => {
-  navigator.clipboard.writeText(text)
+const isCopied = ref(false)
+let copiedTimer: ReturnType<typeof setTimeout> | undefined
+onUnmounted(() => clearTimeout(copiedTimer))
+
+const copyID = async () => {
+  try {
+    await navigator.clipboard.writeText(friendID)
+  } catch {
+    // The browser refused: no tick then, the ID can still be selected
+    return
+  }
+  isCopied.value = true
+  clearTimeout(copiedTimer)
+  copiedTimer = setTimeout(() => (isCopied.value = false), 2000)
 }
 </script>
 
@@ -33,8 +45,28 @@ const copyToClipboard = (text: string) => {
       </div>
       <div style="display: flex">
         ID {{ formattedFriendID }}
-        <button @click="copyToClipboard(friendID)" class="copy-button" :title="t('player.copyId')">
+        <button
+          @click="copyID"
+          class="copy-button"
+          :class="{ 'is-copied': isCopied }"
+          :title="isCopied ? t('player.idCopied') : t('player.copyId')"
+        >
           <svg
+            v-if="isCopied"
+            xmlns="http://www.w3.org/2000/svg"
+            width="12"
+            height="12"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 12l6 6L20 6"></path>
+          </svg>
+          <svg
+            v-else
             xmlns="http://www.w3.org/2000/svg"
             width="12"
             height="12"
@@ -49,6 +81,7 @@ const copyToClipboard = (text: string) => {
             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
           </svg>
         </button>
+        <span class="copied" role="status">{{ isCopied ? t('player.idCopied') : '' }}</span>
         <button @click="isQRVisible = true" class="copy-button" :title="t('player.showQR')">
           <svg
             xmlns="http://www.w3.org/2000/svg"
@@ -103,6 +136,16 @@ const copyToClipboard = (text: string) => {
 .time {
   font-size: 11px;
   color: var(--color-text-subtle);
+}
+
+.copy-button.is-copied,
+.copied {
+  color: var(--color-success);
+}
+
+.copied:not(:empty) {
+  margin-left: 4px;
+  font-size: 11px;
 }
 
 .copy-button {

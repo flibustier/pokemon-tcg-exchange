@@ -45,6 +45,7 @@ const user = reactive<{
 })
 const showIconList = ref(false)
 const success = ref(false)
+const saveError = ref('')
 
 const rarities = reactive({
   C: true,
@@ -69,6 +70,7 @@ watch(
   () => [user, rarities],
   () => {
     success.value = false
+    saveError.value = ''
   },
   { deep: true },
 )
@@ -80,14 +82,23 @@ const configureBeta = () => {
 }
 
 const save = async () => {
-  setUserInfo({
+  saveError.value = ''
+  const settings = {
+    ...getUserInfo(),
     ...user,
-    rarity_rules: Object.entries(rarities).map(([key, value]) => ({
+    rarity_rules: Object.entries(rarities).map(([key, value]): RarityRule => ({
       rarity: key,
       enabled: value ? 1 : 0,
     })),
-  })
-  success.value = (await updateUser()) || false
+  }
+
+  try {
+    success.value = (await updateUser(settings)) || false
+    // Kept only once the server took them: refused settings would go with every later save
+    if (success.value) setUserInfo(settings)
+  } catch (error) {
+    saveError.value = serverText(error)
+  }
 }
 
 // The word to type is in the player's language, the server always gets DELETE (api.ts)
@@ -245,6 +256,9 @@ const confirmDeletion = async () => {
     <PlainButton type="submit" role="button" :disabled="success">{{
       success ? t('settings.saved') : t('settings.save')
     }}</PlainButton>
+    <p v-if="saveError" class="save-error" role="alert">
+      {{ t('login.error', { error: saveError }) }}
+    </p>
 
     <div class="danger-zone">
       <RouterLink to="/logout" class="danger-button">{{ t('settings.logout') }}</RouterLink>
@@ -443,6 +457,11 @@ h2,
   padding-left: 1.5rem;
 }
 
+.save-error {
+  text-align: center;
+}
+
+.save-error,
 .deletion-error {
   color: var(--color-danger);
 }

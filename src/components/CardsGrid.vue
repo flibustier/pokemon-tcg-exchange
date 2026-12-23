@@ -35,12 +35,13 @@ const withJokers = computed(
 
 const isSetSelectorModalVisible = ref(false)
 
-const filters = ref({
+const noFilters = () => ({
   hideUnavailable: false,
   hideEmpty: false,
   raritySelection: [] as string[],
   cardName: undefined as string | undefined,
 })
+const filters = ref(noFilters())
 
 const sets = allSets.filter(({ code }) => !code.startsWith('PROMO'))
 
@@ -145,6 +146,14 @@ const toggleAllSets = (rarity: string) => {
 
 const hasVisibleCards = (code: string) => visibleIds.value[code].size > 0
 const firstVisibleCode = computed(() => sets.find(({ code }) => hasVisibleCards(code))?.code)
+// The link of the set picker goes to the set, unless the filters hide all of it: they are cleared then
+const showSet = async (code: string) => {
+  if (hasVisibleCards(code)) return
+  filters.value = noFilters()
+  searchedName.value = ''
+  await nextTick()
+  document.getElementById(code)?.scrollIntoView()
+}
 const hasNoResults = computed(() => firstVisibleCode.value === undefined)
 
 const header = useTemplateRef('header')
@@ -202,7 +211,7 @@ onUnmounted(() => {
 
 <template>
   <div class="container" :style="{ '--header-height': `${headerHeight}px` }">
-    <SetSelectorModal v-model="isSetSelectorModalVisible" :sets="sets" />
+    <SetSelectorModal v-model="isSetSelectorModalVisible" :sets="sets" @select="showSet" />
     <!-- Above the header, so it reads as the setting of no set in particular -->
     <JokerToggles
       v-if="withJokers"
@@ -248,7 +257,7 @@ onUnmounted(() => {
         </a>
         <div v-else class="bumper"></div>
       </div>
-      <CardsFilters v-model="filters" :cards />
+      <CardsFilters v-model="filters" :cards compact />
     </div>
     <!-- With jokers, every set shows its divider: the first one too, even without jokers, so
          that each set reads as its own -->
@@ -335,6 +344,12 @@ onUnmounted(() => {
 }
 
 @media (max-width: 700px) {
+  /* The rarities scroll in their row, they must not widen the page */
+  .container {
+    width: 100%;
+    min-width: 0;
+  }
+
   .hidden-sm {
     display: none;
   }
@@ -343,9 +358,22 @@ onUnmounted(() => {
     width: 9%;
   }
 
+  /* The header stays on screen: the less it takes, the more cards show */
   .set-current-logo {
-    height: 83px;
+    height: 52px;
     width: auto;
+  }
+
+  .set-logo a img {
+    height: 36px;
+    width: auto;
+  }
+
+  .set-header {
+    gap: 0.25rem;
+    padding-bottom: 0.5rem;
+    /* The rarities are over the cards: they need a plain background to be read */
+    background: var(--color-background);
   }
 }
 </style>

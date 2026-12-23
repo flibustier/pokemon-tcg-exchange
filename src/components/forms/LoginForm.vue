@@ -5,6 +5,7 @@ import { createUser, fetchUser, sendMagicLink } from '@/services/api'
 import { serverText, t } from '@/services/i18n'
 import { forgetSignInLink, getSignInLink } from '@/services/signInLink'
 import { isCardsIncomplete, setLogin } from '@/services/store'
+import { parseFriendID } from '@/services/utils'
 
 const props = defineProps({
   withoutId: {
@@ -25,6 +26,13 @@ const form = reactive({
   email: '',
   password: '',
 })
+
+const typeFriendID = (event: Event) => {
+  const input = event.target as HTMLInputElement
+  form.friendId = parseFriendID(input.value)
+  // Only when something was taken out: writing the value moves the cursor to the end
+  if (input.value !== form.friendId) input.value = form.friendId
+}
 
 const email = computed(() => form.email.toLowerCase())
 
@@ -111,14 +119,16 @@ onMounted(async () => {
     <div class="form-group" v-if="!props.withoutId || props.withoutPassword">
       <label for="friendId" class="form-label">{{ t('login.friendId') }}</label>
       <input
-        v-model="form.friendId"
+        :value="form.friendId"
         required
         type="text"
+        inputmode="numeric"
+        autocomplete="off"
         id="friendId"
         class="friend-id"
         placeholder="0000000000000000"
         pattern="\d{16}"
-        maxlength="16"
+        @input="typeFriendID"
       />
     </div>
     <div class="form-group">
@@ -130,6 +140,7 @@ onMounted(async () => {
       >
       <input
         type="email"
+        autocomplete="username"
         id="email"
         class="email-input"
         :placeholder="t('login.emailPlaceholder')"
@@ -146,6 +157,8 @@ onMounted(async () => {
         v-model="form.password"
         required
         type="password"
+        :minlength="props.withoutId ? undefined : 8"
+        :autocomplete="props.withoutId ? 'current-password' : 'new-password'"
         id="password"
         class="password-input"
         :placeholder="t('login.passwordPlaceholder')"
@@ -221,9 +234,10 @@ onMounted(async () => {
   color: var(--color-text-subtle);
 }
 
-/* Invalid state styling */
-.friend-id:invalid,
-.email-input:invalid {
+/* Once the player has typed something, not in an empty form */
+.friend-id:user-invalid,
+.email-input:user-invalid,
+.password-input:user-invalid {
   border-color: var(--color-danger);
 }
 

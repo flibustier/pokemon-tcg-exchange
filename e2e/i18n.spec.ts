@@ -160,8 +160,8 @@ test.describe('language', () => {
 
   test('is English when the texts cannot be loaded', async ({ page }) => {
     await prepare(page, ['es-ES'])
-    // The file of the dev server, or of a build
-    await page.route(/\/locales\/es\.json|card-names\/es|\/assets\/es-/, (route) => route.abort())
+    // The file of the dev server, or of a build (assets/es.<hash>.js, astro.config.ts)
+    await page.route(/\/locales\/es\.json|card-names\/es|\/assets\/es\./, (route) => route.abort())
     const errors: string[] = []
     page.on('pageerror', (error) => errors.push(error.message))
     await page.goto('/login')
