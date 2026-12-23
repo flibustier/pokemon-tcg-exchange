@@ -254,11 +254,11 @@ test.describe('a tab running an older build', () => {
 
   test('leaves a player who already started something', async ({ page }) => {
     const { checks } = await setUp(page, NEWER)
-    await page.addInitScript(() =>
-      document.addEventListener('DOMContentLoaded', () =>
-        window.dispatchEvent(new Event('pointerdown')),
-      ),
-    )
+    // Before the answer comes. Not at DOMContentLoaded: the app may start later, and miss it
+    await page.route('**/version.json*', async (route) => {
+      await page.evaluate(() => window.dispatchEvent(new Event('pointerdown')))
+      return route.fallback()
+    })
     await page.goto('/forgotten-password')
     await appShown(page)
     await mark(page)

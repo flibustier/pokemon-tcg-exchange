@@ -105,15 +105,16 @@ test('sends a visitor of an account page to the sign-in page', async ({ page }) 
   await expect(page).toHaveTitle('Sign in - Pokemon TCG Pocket Exchange Center')
 })
 
-test('the page of a set lists its cards, without the totals of the server', async ({ page }) => {
+test('the page of a set lists its cards', async ({ page }) => {
   await blockOtherHosts(page)
   await page.goto('/sets/')
   await page.getByRole('link', { name: 'Dual Fusion' }).click()
   await expect(page).toHaveURL(/\/sets\/dual-fusion$/)
   await expect(page.locator('h1')).toHaveText('Trade Dual Fusion cards')
   await expect(page.getByRole('row', { name: '015 Ribombee 1,200 150' })).toBeVisible()
-  // The dev server does not read them
-  await expect(page.getByText('Wanted by')).toHaveCount(0)
+  // The dev server does not read the totals of the server, a build shows those of the 12 first cards
+  const totals = await page.getByRole('heading', { name: 'Most wanted Dual Fusion cards' }).count()
+  await expect(page.getByText('Wanted by')).toHaveCount(totals * 12)
 
   await page.getByRole('link', { name: 'Choose the cards I want' }).click()
   await expect(page).toHaveURL(/\/start#C1$/)
