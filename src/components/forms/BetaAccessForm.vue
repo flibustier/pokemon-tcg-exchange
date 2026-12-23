@@ -3,7 +3,7 @@ import { useRouter } from 'vue-router'
 
 import { t } from '@/services/i18n'
 import { getUserInfo, setUserInfo } from '@/services/store'
-import { updateUser } from '@/services/api'
+import { saveFailed, updateUser } from '@/services/api'
 
 import GitHubStargazer from '@/components/GitHubStargazer.vue'
 
@@ -16,7 +16,12 @@ const grantBetaAccess = async (ghUsername: string) => {
     github_username: ghUsername,
   })
 
-  await updateUser()
+  try {
+    await updateUser()
+  } catch (error) {
+    saveFailed.value = true
+    throw error
+  }
 
   router.back()
 }

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref, reactive, computed, watch } from 'vue'
+import { useRouter } from 'vue-router'
 
 import PlainButton from '@/components/atoms/PlainButton.vue'
 import RichText from '@/components/atoms/RichText'
@@ -14,6 +15,8 @@ import { serverText, t } from '@/services/i18n'
 
 const MAX_AVATAR_NUMBER = 144
 const languages = ['ENG', 'SPA', 'FRA', 'GER', 'ITA', 'POR', 'JPN', 'KOR', 'CHT']
+
+const router = useRouter()
 
 // email and email_status come from the server: they are not settings saved with the others
 // eslint-disable-next-line @typescript-eslint/no-unused-vars
@@ -73,6 +76,10 @@ watch(
 )
 
 const selectedIconUrl = computed(() => `/images/avatars/${user.icon || '000'}.png`)
+
+const configureBeta = () => {
+  router.push({ name: 'beta' })
+}
 
 const save = async () => {
   saveError.value = ''
@@ -235,6 +242,14 @@ const confirmDeletion = async () => {
     <div class="form-group">
       <ToggleSwitch v-model="user.accept_notifications">
         {{ t('settings.notifications') }}
+      </ToggleSwitch>
+
+      <ToggleSwitch
+        :model-value="user.has_beta_access"
+        :disabled="user.has_beta_access"
+        @update:model-value="configureBeta"
+      >
+        {{ t('settings.beta') }}
       </ToggleSwitch>
     </div>
 

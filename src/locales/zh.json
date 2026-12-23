@@ -91,6 +91,7 @@
   "settings.select": "請選擇",
   "settings.rarities": "接受交換的稀有度：",
   "settings.notifications": "電子郵件通知",
+  "settings.beta": "使用測試版功能（訊息等）",
   "settings.save": "儲存",
   "settings.saved": "已儲存！",
   "settings.logout": "登出",

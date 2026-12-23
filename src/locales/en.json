@@ -91,6 +91,7 @@
   "settings.select": "Please select",
   "settings.rarities": "Accept exchange of rarity:",
   "settings.notifications": "Email notifications",
+  "settings.beta": "Access beta features (messages, …)",
   "settings.save": "Save",
   "settings.saved": "Saved!",
   "settings.logout": "Logout",

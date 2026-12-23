@@ -91,6 +91,7 @@
   "settings.select": "選択してください",
   "settings.rarities": "トレードを受けるレアリティ：",
   "settings.notifications": "メール通知",
+  "settings.beta": "ベータ機能を使う（メッセージなど）",
   "settings.save": "保存",
   "settings.saved": "保存しました！",
   "settings.logout": "ログアウト",

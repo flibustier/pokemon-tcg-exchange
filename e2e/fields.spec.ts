@@ -171,6 +171,36 @@ test.describe('settings', () => {
       'Pierre',
     )
   })
+
+  const askForBeta = async (page: Page) => {
+    await page.goto('/account/settings')
+    await page.getByText('Access beta features').click()
+    await expect(page).toHaveURL(/\/account\/beta$/)
+    await expect(page.locator('.gh-btn')).toHaveAttribute(
+      'href',
+      'https://github.com/flibustier/pokemon-tcg-exchange',
+    )
+    await page.locator('#accessCode').fill('friend')
+    await page.locator('.form button[type="submit"]').click()
+  }
+
+  test('lead to the star on GitHub, which opens the beta', async ({ page }) => {
+    await signIn(page)
+    const saved = await mockApi(page)
+    await askForBeta(page)
+
+    await expect(page).toHaveURL(/\/account\/settings$/)
+    await expect(page.getByLabel('Access beta features')).toBeChecked()
+    expect(saved.map(({ body }) => body.has_beta_access)).toEqual([true])
+  })
+
+  test('warn when the beta could not be saved', async ({ page }) => {
+    await signIn(page)
+    await mockApi(page, ({ path }) => (path === '/user/' ? 'ko' : undefined))
+    await askForBeta(page)
+
+    await expect(page.locator('.save-error')).toBeVisible()
+  })
 })
 
 test.describe('a friend ID', () => {
