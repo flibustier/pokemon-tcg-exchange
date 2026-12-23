@@ -7,89 +7,94 @@ import PlainButton from '@/components/atoms/PlainButton.vue'
 import RichText from '@/components/atoms/RichText'
 import HorizontalSeparator from '@/components/atoms/HorizontalSeparator.vue'
 
+const REPOSITORY = 'flibustier/pokemon-tcg-exchange'
 const CHECK_INTERVAL_MS = 5_000
-const AUTO_ACCEPT_AFTER_60_SECONDS = true
+// GitHub may be down, slow, or change its API again: the player does not pay for it
+const AUTO_ACCEPT_AFTER_MS = 60_000
 
 const emit = defineEmits(['success'])
 
-const success = ref(false)
 const submitted = ref(false)
 const ghUsername = ref('')
 const accessCode = ref('')
-const stargazers = ref([] as string[])
-const checkTimer = ref(12) // 12 * 5 seconds = 60 seconds
-const checkInterval = ref(0)
+const wentToGitHub = ref(false)
 const errors = reactive({
   accessCode: false,
   ghUsername: false,
 })
+let checkInterval = 0
+let autoAccept = 0
+let requests = new AbortController()
 
-const fetchStargazers = async (): Promise<string[]> => {
-  const response = await fetch(
-    'https://api.github.com/repos/flibustier/pokemon-tcg-exchange/stargazers',
-  )
-  const data = await response.json()
-
-  return data.map((star: { login: string }) => star.login)
+// The stars of the player, the last ones first: since July 2026, GitHub only gives the stargazers of
+// a repository to its admins. Undefined when GitHub does not say.
+const hasStarred = async (username: string, signal: AbortSignal): Promise<boolean | undefined> => {
+  try {
+    const response = await fetch(
+      `https://api.github.com/users/${encodeURIComponent(username)}/starred?per_page=100`,
+      // GitHub lets browsers keep the answer for a minute
+      { cache: 'no-store', signal },
+    )
+    if (response.status === 404) return false
+    if (!response.ok) return undefined
+    const repositories: { full_name: string }[] = await response.json()
+    return repositories.some(({ full_name }) => full_name === REPOSITORY)
+  } catch {
+    return undefined
+  }
 }
 
 const isAccessCodeValid = computed(() => {
   return accessCode.value.toUpperCase() === 'FRIEND'
 })
 
-const submit = async () => {
-  if (
-    stargazers.value.includes(ghUsername.value) ||
-    isAccessCodeValid.value ||
-    checkTimer.value <= 0
-  ) {
-    console.log('ACCESS GRANTED')
-    emit('success', isAccessCodeValid.value ? '' : ghUsername.value)
-    return
-  }
-
-  if (ghUsername.value.length > 0 && !success.value && checkInterval.value > 0) {
-    submitted.value = true
-    return
-  }
-
-  errors.ghUsername = ghUsername.value.length > 0
-  errors.accessCode = accessCode.value.length > 0
-}
-
-const cancel = () => {
+const stopWaiting = () => {
   submitted.value = false
+  clearInterval(checkInterval)
+  clearTimeout(autoAccept)
+  // An answer about this name must not count for the next one
+  requests.abort()
 }
 
-const checkStaring = async () => {
-  const currentStargazers = await fetchStargazers()
+const accept = (username: string) => {
+  stopWaiting()
+  emit('success', username)
+}
 
-  if (submitted.value && AUTO_ACCEPT_AFTER_60_SECONDS) {
-    checkTimer.value--
+const submit = async () => {
+  errors.ghUsername = false
+  errors.accessCode = false
+
+  if (isAccessCodeValid.value) {
+    emit('success', '')
+    return
   }
 
-  if (currentStargazers.length === stargazers.value.length && checkTimer.value > 0) return
-
-  if (ghUsername.value === '') {
-    ghUsername.value =
-      currentStargazers.find((username) => !stargazers.value.includes(username)) || ''
+  const username = ghUsername.value.trim().replace(/^@/, '')
+  if (!username) {
+    errors.accessCode = accessCode.value.length > 0
+    return
   }
 
-  success.value = true
-  stargazers.value = currentStargazers
-  clearInterval(checkInterval.value)
-  submit()
+  submitted.value = true
+  requests = new AbortController()
+  const { signal } = requests
+  autoAccept = window.setTimeout(() => accept(username), AUTO_ACCEPT_AFTER_MS)
+  const check = async () => {
+    const starred = await hasStarred(username, signal)
+    if (starred) accept(username)
+    return starred
+  }
+  checkInterval = window.setInterval(check, CHECK_INTERVAL_MS)
+
+  // No star, and the player did not go and give one: no need to wait for it
+  if ((await check()) === false && !wentToGitHub.value) {
+    stopWaiting()
+    errors.ghUsername = true
+  }
 }
 
-const autoFetch = async () => {
-  stargazers.value = await fetchStargazers()
-
-  checkInterval.value = window.setInterval(checkStaring, CHECK_INTERVAL_MS)
-}
-
-onUnmounted(() => {
-  clearInterval(checkInterval.value)
-})
+onUnmounted(stopWaiting)
 </script>
 
 <template>
@@ -98,17 +103,17 @@ onUnmounted(() => {
 
     <p>{{ t('beta.checking') }}</p>
 
-    <PlainButton type="button" role="button" @click="cancel">
+    <PlainButton type="button" role="button" @click="stopWaiting">
       {{ t('beta.cancel') }}
     </PlainButton>
   </div>
   <template v-else>
     <p>{{ t('beta.intro') }}</p>
 
-    <span class="github-btn-large" @click="autoFetch">
+    <span class="github-btn-large" @click="wentToGitHub = true">
       <a
         class="gh-btn"
-        href="https://github.com/flibustier/pokemon-tcg-exchange"
+        :href="`https://github.com/${REPOSITORY}`"
         rel="noopener noreferrer"
         target="_blank"
         :aria-label="t('beta.starLabel')"
