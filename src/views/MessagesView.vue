@@ -4,7 +4,7 @@ import { useRoute, useRouter } from 'vue-router'
 
 import type { Message } from '@/types'
 
-import { formatDate } from '@/services/utils'
+import { formatDate, playerIDOf } from '@/services/utils'
 import { cards, type Card } from '@/services/cards'
 import { cardName, searchable, serverText, t } from '@/services/i18n'
 import { discussions, drafts, isEmailPending } from '@/services/store'
@@ -35,18 +35,51 @@ const composedMessage = computed({
   },
 })
 
-const currentDiscussion = computed(() => {
-  return discussions.value.find((discussion) => discussion.friend_id === discussionID.value)
+const currentDiscussion = computed(
+  () =>
+    discussions.value.find((discussion) => playerIDOf(discussion) === discussionID.value) ??
+    // A link kept from before the player IDs
+    discussions.value.find((discussion) => discussion.friend_id === discussionID.value),
+)
+
+// Such a link leads to the conversation with the account
+watch(
+  currentDiscussion,
+  (discussion) => {
+    if (!discussion || playerIDOf(discussion) === discussionID.value) return
+    router.replace({ name: 'message', params: { id: playerIDOf(discussion) } })
+  },
+  { immediate: true },
+)
+
+// To add the player in the game. Before the first message, the proposals give it.
+const friendID = computed(() => {
+  if (currentDiscussion.value) return currentDiscussion.value.friend_id
+  if (typeof route.query.f === 'string') return route.query.f
+  return /^\d{16}$/.test(discussionID.value ?? '') ? discussionID.value : undefined
 })
 
-// A player who deleted their account is `deleted-<id>`: their messages stay readable, nobody can
-// answer them any more.
-const isDeletedID = (friendID?: string) => !!friendID?.startsWith('deleted-')
-const isCounterpartDeleted = computed(() => isDeletedID(discussionID.value))
+// A draft kept from before the player IDs is under the friend ID
+watch(
+  [discussionID, friendID],
+  ([id, former]) => {
+    if (!id || !former || id === former || !drafts.value[former]) return
+    if (!drafts.value[id]) drafts.value[id] = drafts.value[former]
+    delete drafts.value[former]
+  },
+  { immediate: true },
+)
 
-const navigateToDiscussion = async (friendID: string) => {
+// The messages of a player who deleted their account stay readable, nobody can answer them any more.
+// `deleted-<id>` is their address in a link kept from before the player IDs.
+const isDeletedID = (id?: string) => !!id?.startsWith('deleted-')
+const isCounterpartDeleted = computed(
+  () => !!currentDiscussion.value?.deleted || isDeletedID(discussionID.value),
+)
+
+const navigateToDiscussion = async (playerID: string) => {
   showMobileDiscussions.value = false
-  await router.push({ name: 'message', params: { id: friendID } })
+  await router.push({ name: 'message', params: { id: playerID } })
 }
 
 const sendMessage = async () => {
@@ -188,7 +221,7 @@ onMounted(async () => {
   await refreshDiscussions()
 
   if (!discussionID.value && discussions.value.length > 0) {
-    await navigateToDiscussion(discussions.value[0].friend_id)
+    await navigateToDiscussion(playerIDOf(discussions.value[0]))
   }
   refresh()
   // 10 seconds = 10 * 1000 ms
@@ -221,13 +254,13 @@ onUnmounted(() => {
       <ul class="discussion-list">
         <li
           v-for="discussion in discussions"
-          :key="discussion.friend_id"
+          :key="playerIDOf(discussion)"
           class="discussion-item"
           :class="{
-            active: discussion.friend_id === discussionID,
+            active: discussion === currentDiscussion,
             unread: discussion.read === false,
           }"
-          @click="navigateToDiscussion(discussion.friend_id)"
+          @click="navigateToDiscussion(playerIDOf(discussion))"
         >
           <img
             v-if="discussion.avatar && discussion.avatar !== ''"
@@ -283,10 +316,10 @@ onUnmounted(() => {
           {{ t('messages.deletedPlayer') }}
         </div>
         <UserBadge
-          v-else
+          v-else-if="friendID"
           :icon="currentDiscussion?.avatar || (route.query.i as string)"
           :pseudo="currentDiscussion?.pseudo || (route.query.p as string)"
-          :friendID="currentDiscussion?.friend_id || (discussionID as string) || ''"
+          :friendID
           without-border
         />
         <div v-if="!isCounterpartDeleted" class="actions">

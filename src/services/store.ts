@@ -34,8 +34,8 @@ export const storeDiscussions = (discussions: Discussion[]) => {
   sessionStorage.discussions = discussions
 }
 
-// The messages not sent yet, by friend ID: each conversation keeps its own, so that one written to a
-// player is never sent to another
+// The messages not sent yet, by player ID (playerIDOf): each conversation keeps its own, so that one
+// written to a player is never sent to another
 export const drafts = ref<Record<string, string>>(
   JSON.parse(storage.getItem(ObjectName.Drafts) || '{}'),
 )

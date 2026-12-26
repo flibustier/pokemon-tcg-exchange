@@ -5,7 +5,7 @@ import { useRoute, useRouter } from 'vue-router'
 import { CLOSED_SETS } from '@/../config.json' with { type: 'json' }
 import type { Proposal } from '@/types'
 
-import { formatDate, uniq } from '@/services/utils'
+import { formatDate, playerIDOf, uniq } from '@/services/utils'
 import { cards, rarities, type Card } from '@/services/cards'
 import { getProposals } from '@/services/api'
 import { searchable, searchableName, t } from '@/services/i18n'
@@ -52,6 +52,7 @@ type ProposalGroup = {
   rarity: string
   closedSet: string
   friendID: string
+  playerID: string
   wantedCards: Card[]
   givenCards: Card[]
   lastUpdate: string
@@ -65,7 +66,7 @@ const cardContainsFilterTerms = (card: Card) =>
 // them: they get their own group, so a tile never seems to trade one for a card of another set.
 const closedSetOf = (card: Card) => (CLOSED_SETS.includes(card.set) ? card.set : '')
 
-const proposalsByRarityAndFriendId = computed(() => {
+const proposalsByRarityAndPlayer = computed(() => {
   return data.value.reduce((acc: ProposalGroup[], proposal: Proposal): ProposalGroup[] => {
     const rarity = proposal.card1.rarity
     const closedSet = closedSetOf(proposal.card1)
@@ -77,6 +78,7 @@ const proposalsByRarityAndFriendId = computed(() => {
       other_user_date,
       other_last_seen,
     } = proposal
+    const playerID = playerIDOf(proposal)
 
     if (
       (filters.value.raritySelection.length && !filters.value.raritySelection.includes(rarity)) ||
@@ -93,7 +95,7 @@ const proposalsByRarityAndFriendId = computed(() => {
 
     const existingGroup = acc.find(
       (group) =>
-        group.rarity === rarity && group.closedSet === closedSet && group.friendID === friendID,
+        group.rarity === rarity && group.closedSet === closedSet && group.playerID === playerID,
     )
     if (existingGroup) {
       if (existingGroup.wantedCards.every((card) => card.id !== proposal.card1.id)) {
@@ -107,6 +109,7 @@ const proposalsByRarityAndFriendId = computed(() => {
         rarity,
         closedSet,
         friendID,
+        playerID,
         icon,
         pseudo,
         language,
@@ -120,7 +123,7 @@ const proposalsByRarityAndFriendId = computed(() => {
   }, [])
 })
 
-const hasResults = computed(() => proposalsByRarityAndFriendId.value.length > 0)
+const hasResults = computed(() => proposalsByRarityAndPlayer.value.length > 0)
 
 // How many copies I offer, or the joker that gives it
 const countGivenCard = (card: Card) =>
@@ -133,8 +136,9 @@ const exchangeCost = (rarity: string) => rarities[rarity as keyof typeof raritie
 const sendMessage = (proposal: ProposalGroup) => {
   router.push({
     name: 'message',
-    params: { id: proposal.friendID },
+    params: { id: proposal.playerID },
     query: {
+      f: proposal.friendID,
       i: proposal.icon,
       p: proposal.pseudo,
     },
@@ -191,10 +195,18 @@ onMounted(fetchProposals)
       <div v-else class="list">
         <div
           class="exchange-tile"
-          v-for="(group, index) in proposalsByRarityAndFriendId"
+          v-for="(group, index) in proposalsByRarityAndPlayer"
           :key="index"
         >
-          <UserBadge class="tile-title" v-bind="group" />
+          <UserBadge
+            class="tile-title"
+            :icon="group.icon"
+            :pseudo="group.pseudo"
+            :language="group.language"
+            :friendID="group.friendID"
+            :lastUpdate="group.lastUpdate"
+            :lastSeen="group.lastSeen"
+          />
           <div class="cards">
             <div class="card-container" v-for="(card, index) in group.wantedCards" :key="index">
               <CardImageAndModal :card />

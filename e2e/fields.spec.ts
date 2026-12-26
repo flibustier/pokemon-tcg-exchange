@@ -34,7 +34,15 @@ const discussion = (friend_id: string, pseudo: string) => ({
 type Sent = { path: string; body: Record<string, unknown> }
 
 // Answers like the server, and returns what the app saved
-const mockApi = async (page: Page, onSave?: (sent: Sent) => string | undefined) => {
+const mockApi = async (
+  page: Page,
+  onSave?: (sent: Sent) => string | undefined,
+  discussions: object[] = [
+    discussion(FRIENDS.sacha, 'Sacha'),
+    discussion(FRIENDS.ondine, 'Ondine'),
+  ],
+  mySession: object = session,
+) => {
   const saved: Sent[] = []
   // Nothing leaves the machine: no analytics hit, no call to a real server.
   await page.route(
@@ -46,12 +54,9 @@ const mockApi = async (page: Page, onSave?: (sent: Sent) => string | undefined) 
     const { pathname: path } = new URL(request.url())
     if (request.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: cors })
     if (request.method() === 'GET') {
-      if (path === '/user/session') return route.fulfill({ json: session, headers: cors })
+      if (path === '/user/session') return route.fulfill({ json: mySession, headers: cors })
       if (path === '/user/discussions') {
-        return route.fulfill({
-          json: [discussion(FRIENDS.sacha, 'Sacha'), discussion(FRIENDS.ondine, 'Ondine')],
-          headers: cors,
-        })
+        return route.fulfill({ json: discussions, headers: cors })
       }
       return route.fulfill({ json: [], headers: cors })
     }
@@ -157,7 +162,129 @@ test.describe('a message not sent', () => {
   })
 })
 
+test.describe('a conversation', () => {
+  // Two accounts of the same person, and Ondine
+  const discussions = [
+    { ...discussion(FRIENDS.sacha, 'Sacha'), player_id: 'player-new' },
+    { ...discussion(FRIENDS.sacha, 'Old Sacha'), player_id: 'player-old' },
+    { ...discussion(FRIENDS.ondine, 'Ondine'), player_id: 'player-ondine' },
+  ]
+
+  test('is with an account, whatever its friend ID', async ({ page }) => {
+    await signIn(page)
+    const saved = await mockApi(page, undefined, discussions)
+    await page.goto('/account/messages')
+    await expect(page).toHaveURL(/\/account\/messages\/player-new$/)
+
+    await page.locator('.discussion-item', { hasText: 'Old Sacha' }).click()
+    await expect(page).toHaveURL(/\/account\/messages\/player-old$/)
+    await expect(page.locator('.discussion-item.active')).toHaveText(/Old Sacha/)
+    const field = page.locator('.chat-input input')
+    await field.fill('Hi')
+    await field.press('Enter')
+    await expect(field).toHaveValue('')
+    expect(saved.map(({ body }) => body)).toEqual([{ to: 'player-old', message: 'Hi' }])
+  })
+
+  test('opens from an old link, with its draft', async ({ page }) => {
+    await signIn(page)
+    await page.addInitScript(
+      ([id]) => {
+        if (sessionStorage.getItem('drafted')) return
+        sessionStorage.setItem('drafted', '1')
+        localStorage.setItem('draft_messages', JSON.stringify({ [id]: 'Not sent yet' }))
+      },
+      [FRIENDS.ondine],
+    )
+    await mockApi(page, undefined, discussions)
+    await page.goto(`/account/messages/${FRIENDS.ondine}`)
+
+    await expect(page).toHaveURL(/\/account\/messages\/player-ondine$/)
+    await expect(page.locator('.chat-input input')).toHaveValue('Not sent yet')
+    await expect(page.locator('.chat-header')).toContainText('2222-3333-4444-5555')
+  })
+
+  test('with a deleted account keeps its address, and is read-only', async ({ page }) => {
+    await signIn(page)
+    await mockApi(page, undefined, [
+      { ...discussion('deleted-42', ''), player_id: 'player-gone', deleted: true },
+    ])
+    await page.goto('/account/messages/player-gone')
+    await expect(page.locator('.chat-header').getByText('Deleted player')).toBeVisible()
+    await expect(page.locator('.chat-input')).toHaveCount(0)
+  })
+})
+
 test.describe('settings', () => {
+  const NEW_ID = '4444555566667777'
+  const friendID = (page: Page) => page.locator('#friendId')
+  const save = (page: Page) => page.locator('.friend-form button[type="submit"]').click()
+  const keptID = (page: Page) =>
+    page.evaluate(() => JSON.parse(localStorage.getItem('user')!).friend_id)
+
+  test('change the friend ID', async ({ page }) => {
+    await signIn(page)
+    const saved = await mockApi(page)
+    await page.goto('/account/settings')
+
+    await friendID(page).fill('4444-5555-6666-7777')
+    await save(page)
+    await expect(page.getByRole('button', { name: 'Saved!' })).toBeVisible()
+    expect(saved.map(({ path }) => path)).toEqual(['/user/friend_id', '/user/'])
+    expect(saved[0].body).toEqual({ friend_id: NEW_ID })
+    expect(await keptID(page)).toBe(NEW_ID)
+  })
+
+  test('let a digit in the middle of the friend ID be fixed', async ({ page }) => {
+    await signIn(page)
+    await mockApi(page)
+    await page.goto('/account/settings')
+    await expect(friendID(page)).toHaveValue(session.friend_id)
+
+    await friendID(page).evaluate((input: HTMLInputElement) => {
+      input.focus()
+      input.setSelectionRange(2, 4)
+    })
+    await page.keyboard.type('99')
+    await expect(friendID(page)).toHaveValue('1299567890123456')
+  })
+
+  test('save nothing when the friend ID is refused', async ({ page }) => {
+    await signIn(page)
+    const reason = 'this friend ID is already used by another account'
+    const saved = await mockApi(page, ({ path }) =>
+      path === '/user/friend_id' ? reason : undefined,
+    )
+    await page.goto('/account/settings')
+
+    await friendID(page).fill(NEW_ID)
+    await save(page)
+    await expect(page.locator('.friend-form [role="alert"]')).toContainText(reason)
+    expect(saved).toEqual([])
+    expect(await keptID(page)).toBe(session.friend_id)
+  })
+
+  // The browser keeps the former one until the session is there
+  test('do not send back a friend ID changed elsewhere', async ({ page }) => {
+    await signIn(page)
+    const saved = await mockApi(page, undefined, [], { ...session, friend_id: NEW_ID })
+    await page.goto('/account/settings')
+    await expect(friendID(page)).toHaveValue(NEW_ID)
+
+    await save(page)
+    await expect(page.getByRole('button', { name: 'Saved!' })).toBeVisible()
+    expect(saved.map(({ path }) => path)).toEqual(['/user/'])
+    expect(await keptID(page)).toBe(NEW_ID)
+  })
+
+  test('wait for the email to be confirmed to change the friend ID', async ({ page }) => {
+    await signIn(page)
+    await mockApi(page, undefined, [], { ...session, email_status: 'pending' })
+    await page.goto('/account/settings')
+    await expect(friendID(page)).toBeDisabled()
+    await expect(page.getByText('confirm your email to change your friend ID')).toBeVisible()
+  })
+
   test('say why the server refuses them, and do not keep them', async ({ page }) => {
     await signIn(page)
     const reason = 'pseudonym is more than 14 characters'

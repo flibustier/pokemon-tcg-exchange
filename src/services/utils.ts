@@ -74,6 +74,12 @@ export const parseFriendID = (text: string) =>
 export const formatFriendID = (friendID: string) =>
   friendID.replace(/(\d{4})(\d{4})(\d{4})(\d{4})/, '$1-$2-$3-$4')
 
+// What a conversation is addressed to: an account, `player-<id>`. A friend ID is only for the game: it
+// can change, and several accounts may have the same. A server older than the player IDs sends none,
+// the friend ID is then the address, as in the links and drafts kept from before.
+export const playerIDOf = ({ player_id, friend_id }: { player_id?: string; friend_id: string }) =>
+  player_id ?? friend_id
+
 // Same content as the in-game "Add Friend" QR code: the dashed ID, twice, comma separated
 export const friendQRPayload = (friendID: string) => {
   const formatted = formatFriendID(friendID)

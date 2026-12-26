@@ -5,6 +5,8 @@ export interface Proposal {
   pseudo?: string
   language?: string
   friend_id: string
+  // See playerIDOf
+  player_id?: string
   card_wanted: string
   card_to_give: string
   other_user_date: string
@@ -18,6 +20,8 @@ export interface Discussion {
   avatar: string
   language: string
   friend_id: string
+  // See playerIDOf
+  player_id?: string
   last_message: string
   last_message_date: string
   read: boolean
