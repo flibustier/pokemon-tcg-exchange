@@ -1,4 +1,0 @@
-
-!function(){try{var e="undefined"!=typeof window?window:"undefined"!=typeof global?global:"undefined"!=typeof globalThis?globalThis:"undefined"!=typeof self?self:{},n=(new e.Error).stack;n&&(e._sentryDebugIds=e._sentryDebugIds||{},e._sentryDebugIds[n]="df4769b5-c2a3-57a5-bc38-9c17a8888468")}catch(e){}}();
-import{P as e,h as t,o as n,ot as r,s as i,w as a}from"./runtime-core.esm-bundler.DEHZkkHD.js";import{t as o}from"./CenteredLayout.D6IfJ0Y2.js";import{I as s,ct as c,t as l}from"./_plugin-vue_export-helper.BRd4-Ie2.js";var u=t({__name:`LogoutView`,setup(e,{expose:t}){t(),s(),window.location.replace(`/`);let n={CenteredLayout:o,get t(){return c}};return Object.defineProperty(n,"__isScriptSetup",{enumerable:!1,value:!0}),n}});function d(t,o,s,c,l,u){return a(),i(c.CenteredLayout,null,{default:e(()=>[n(`h1`,null,r(c.t(`logout.title`)),1)]),_:1})}var f=l(u,[[`render`,d]]);export{f as default};
-//# debugId=df4769b5-c2a3-57a5-bc38-9c17a8888468

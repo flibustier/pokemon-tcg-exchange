@@ -1,0 +1,4 @@
+
+!function(){try{var e="undefined"!=typeof window?window:"undefined"!=typeof global?global:"undefined"!=typeof globalThis?globalThis:"undefined"!=typeof self?self:{},n=(new e.Error).stack;n&&(e._sentryDebugIds=e._sentryDebugIds||{},e._sentryDebugIds[n]="ed21bd1d-8a79-510e-a9e4-d9a0c74794d3")}catch(e){}}();
+import{D as e,h as t,l as n,w as r}from"./runtime-core.esm-bundler.DEHZkkHD.js";import{t as i}from"./_plugin-vue_export-helper.C2hw5Rsj.js";var a=t({__name:`PlainButton`,props:{disabled:{type:Boolean}},emits:[`click`],setup(e,{expose:t,emit:n}){t();let r={emit:n};return Object.defineProperty(r,"__isScriptSetup",{enumerable:!1,value:!0}),r}}),o=[`disabled`];function s(t,i,a,s,c,l){return r(),n(`button`,{class:`next-button`,onClick:i[0]||=e=>s.emit(`click`),disabled:a.disabled},[e(t.$slots,`default`,{},void 0,!0)],8,o)}var c=i(a,[[`render`,s],[`__scopeId`,`data-v-6115a7c5`]]);export{c as t};
+//# debugId=ed21bd1d-8a79-510e-a9e4-d9a0c74794d3
