@@ -89,6 +89,21 @@ test.describe('proposals', () => {
     await expect(cardsOf(page.locator('.exchange-tile'), 0)).toHaveCount(2)
   })
 
+  test('keep apart two accounts with the same friend ID, and write to the right one', async ({
+    page,
+  }) => {
+    await openProposals(page, [
+      { ...proposal('A2-156', 'A2-157'), player_id: 'player-a' },
+      { ...proposal('A2-158', 'A2-157'), player_id: 'player-b' },
+    ])
+
+    const tiles = page.locator('.exchange-tile')
+    await expect(tiles).toHaveCount(2)
+    await tiles.nth(1).locator('.clickable').click()
+    await expect(page).toHaveURL(/\/account\/messages\/player-b\?/)
+    await expect(page.locator('.chat-header')).toContainText('6543-2109-8765-4321')
+  })
+
   test('tell when the other player came', async ({ page }) => {
     await openProposals(page, [
       { ...proposal('A2-156', 'A2-157'), other_last_seen: '2025-03-05 12:00:00' },

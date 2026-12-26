@@ -158,13 +158,13 @@ test.describe('email confirmation', () => {
     })
 
     await page.goto('/account/settings')
-    await expect(page.getByText('Please confirm your email')).toBeVisible()
+    await expect(page.locator('.email-banner')).toBeVisible()
     const cardsBefore = await page.evaluate(() => localStorage.getItem('wanted_cards'))
 
     status = 'verified'
     await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')))
 
-    await expect(page.getByText('Please confirm your email')).toBeHidden()
+    await expect(page.locator('.email-banner')).toBeHidden()
     expect(await page.evaluate(() => localStorage.getItem('wanted_cards'))).toBe(cardsBefore)
   })
 

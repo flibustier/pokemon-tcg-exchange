@@ -392,15 +392,15 @@ const getDiscussions = (): Promise<Discussion[]> => useAPI('/user/discussions')
 export const refreshDiscussions = (): Promise<void> =>
   getDiscussions().then((discussions) => storeDiscussions(discussions))
 
-export const getMessages = (friendID: string): Promise<Message[]> =>
-  useAPI(`/user/messages/${friendID}`)
+export const getMessages = (playerID: string): Promise<Message[]> =>
+  useAPI(`/user/messages/${playerID}`)
 
-export const postMessage = (friendID: string, message: string) =>
+export const postMessage = (playerID: string, message: string) =>
   useAPI(
     '/user/messages',
     'PUT',
     {
-      to: friendID,
+      to: playerID,
       message,
     },
     false,
@@ -445,6 +445,13 @@ export const changeEmail = async (email: string): Promise<string> => {
     changeLoginEmail(newEmail)
     setUserInfo({ ...getUserInfo(), email: newEmail })
   }
+  return result
+}
+
+// Refused when another account has it
+export const changeFriendID = async (friend_id: string): Promise<string> => {
+  const result = await useAPI('/user/friend_id', 'PUT', { friend_id }, false)
+  if (result === 'updated') setUserInfo({ ...getUserInfo(), friend_id })
   return result
 }
 

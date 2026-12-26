@@ -2,6 +2,7 @@
 import { ref, reactive, computed, watch } from 'vue'
 import { useRouter } from 'vue-router'
 
+import FriendIDInput from '@/components/atoms/FriendIDInput.vue'
 import PlainButton from '@/components/atoms/PlainButton.vue'
 import RichText from '@/components/atoms/RichText'
 import RarityImage from '@/components/atoms/RarityImage.vue'
@@ -9,8 +10,15 @@ import ToggleSwitch from '@/components/atoms/ToggleSwitch.vue'
 import AvatarPickerModal from '@/components/modals/AvatarPickerModal.vue'
 import BaseModal from '@/components/modals/BaseModal.vue'
 
-import { getUserInfo, setLogOut, setUserInfo, userInfo, type RarityRule } from '@/services/store'
-import { deleteAccount, updateUser } from '@/services/api'
+import {
+  getUserInfo,
+  isEmailPending,
+  setLogOut,
+  setUserInfo,
+  userInfo,
+  type RarityRule,
+} from '@/services/store'
+import { changeFriendID, deleteAccount, updateUser } from '@/services/api'
 import { serverText, t } from '@/services/i18n'
 
 const MAX_AVATAR_NUMBER = 144
@@ -43,6 +51,18 @@ const user = reactive<{
   has_beta_access: false,
   ...info,
 })
+
+// The friend ID the server has. The session may bring another one than the browser kept, once the
+// form is there: without a change by the player, saving the form must not send the old one back.
+let savedFriendID = user.friend_id
+watch(
+  () => userInfo.value.friend_id,
+  (friendID) => {
+    if (user.friend_id === savedFriendID) user.friend_id = friendID
+    savedFriendID = friendID
+  },
+)
+
 const showIconList = ref(false)
 const success = ref(false)
 const saveError = ref('')
@@ -83,6 +103,17 @@ const configureBeta = () => {
 
 const save = async () => {
   saveError.value = ''
+  // First and alone: when the server refuses it, nothing is saved
+  if (user.friend_id !== savedFriendID) {
+    try {
+      const result = await changeFriendID(user.friend_id)
+      if (result !== 'updated') throw result
+    } catch (error) {
+      saveError.value = serverText(error)
+      return
+    }
+  }
+
   const settings = {
     ...getUserInfo(),
     ...user,
@@ -166,17 +197,15 @@ const confirmDeletion = async () => {
 
     <div class="form-group">
       <label for="friendId" class="form-label">{{ t('settings.friendId') }}</label>
-      <input
+      <FriendIDInput
         v-model="user.friend_id"
-        required
-        type="text"
         id="friendId"
         class="friend-id"
-        placeholder="0000000000000000"
-        pattern="\d{16}"
-        maxlength="16"
-        :disabled="true"
+        :disabled="isEmailPending"
       />
+      <p v-if="isEmailPending" class="hint">
+        {{ serverText('please confirm your email to change your friend ID') }}
+      </p>
     </div>
     <div class="form-group" v-if="userInfo.email">
       <label for="email" class="form-label"
@@ -331,6 +360,12 @@ h2,
 .form-label {
   display: block;
   margin-bottom: 0.25rem;
+  font-size: 14px;
+  color: var(--color-text-muted);
+}
+
+.hint {
+  margin-top: 0.25rem;
   font-size: 14px;
   color: var(--color-text-muted);
 }
